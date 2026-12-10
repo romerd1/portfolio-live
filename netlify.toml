@@ -6,6 +6,12 @@
   to = "/Portfolio-Website/portfolio-site.html"
   status = 200
 
+# Unlisted draft of the clean, card-based portfolio homepage
+[[redirects]]
+  from = "/draft"
+  to = "/Portfolio-Website/portfolio-draft.html"
+  status = 200
+
 [[redirects]]
   from = "/game"
   to = "/Portfolio-Game/index.html"

@@ -52,6 +52,7 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
         portfolioLevel1: `${portfolioBaseUrl}portfolio-level-1.html`, // Direct link to the case study page for Level 1
         portfolioLevel2: `${portfolioBaseUrl}portfolio-level-2.html`, // Direct link to the case study page for Level 2
         portfolioLevel3: `${portfolioBaseUrl}portfolio-level-3.html`, // Direct link to the case study page for Level 3
+        portfolioLevel4: `${portfolioBaseUrl}portfolio-level-4.html`, // Direct link to the case study page for Level 4
         linkedIn: 'https://www.linkedin.com/in/dylanromero/'
     };
 
@@ -323,6 +324,15 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
                     <p>Building a content design community across Microsoft</p>
                     <br>
                     <a href="${urls.portfolioLevel3}" target="_blank" rel="noopener noreferrer" class="warp-btn">Warp to Location*</a>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="text-content" style="text-align:center; padding: 20px;">
+                    <h2 style="margin-bottom: 20px; line-height: 1.4;">Level 4 - Making AI spend legible</h2>
+                    <img src="images/ai-spend-8bit.png" alt="8-bit dashboard of AI spend with a magnifying glass over one bar, a coin and a cost label" style="margin: 0 auto 20px auto; max-height: 200px; border: 4px solid #333; box-shadow: 4px 4px 0 #000;">
+                    <p>Content design for an enterprise AI cost, usage and access app, so business leaders could trust what every number meant.</p>
+                    <br>
+                    <a href="${urls.portfolioLevel4}" target="_blank" rel="noopener noreferrer" class="warp-btn">Warp to Location*</a>
                 </div>
             </div>
             <a class="prev-slide" onclick="changeSlide(-1)">&#10094;</a>
