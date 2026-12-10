@@ -1,7 +1,8 @@
 /* ==========================================================================
    Clean view
-   The readable version of the site: the card-based homepage, and any case
-   study opened with ?view=clean (skin.js adds class="clean" to <html>).
+   The readable version of the site, and the default: the homepage and every
+   case study carry class="clean" on <html>. Opening a case study with
+   ?view=8bit removes that class (skin.js) and the pixel headings come back.
 
    It keeps everything from case-study.css: the light brown paper, the boxes,
    the Seattle backdrop, the pixel labels. The ONLY thing it changes is the

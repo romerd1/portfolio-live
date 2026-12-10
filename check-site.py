@@ -13,9 +13,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "Portfolio-Website")
 CASE_PAGES = ["portfolio-level-1.html", "portfolio-level-2.html", "portfolio-level-3.html",
               "portfolio-level-4.html"]
-SYSTEM_PAGES = CASE_PAGES + ["portfolio-draft.html"]          # pages built on the design system
+SYSTEM_PAGES = CASE_PAGES + ["portfolio-home.html"]          # pages built on the design system
 ALL_PAGES = SYSTEM_PAGES + ["portfolio-site.html"]
-ROUTES = {"/", "/game", "/draft"}                              # addresses set up in netlify.toml
+ROUTES = {"/", "/game", "/8bit"}                              # addresses set up in netlify.toml
 PIXEL_LABELS = {"cs-eyebrow", "cs-stamp", "cs-when", "cs-badge", "cs-num", "nav-btn", "cs-btn"}
 LABEL_MAX = 32      # characters in a pixel label
 HEADING_MAX = 90    # characters in a heading (headings are pixel type in the 8-bit view)
@@ -153,7 +153,12 @@ def check_system_page(name, page, source):
 
 def check_case_page(name, page, source):
     if "/Portfolio-Website/skin.js" not in [a.get("src", "") for t, a in page.tags if t == "script"]:
-        fail(name, "skin.js is not loaded, so the clean view will not work")
+        fail(name, "skin.js is not loaded, so the 8-bit view (?view=8bit) will not work")
+    html = [a for t, a in page.tags if t == "html"]
+    if not html or "clean" not in classes(html[0]):
+        fail(name, '<html> must have class="clean" (the clean view is the default)')
+    if "/Portfolio-Website/clean.css" not in source:
+        fail(name, "clean.css is not loaded")
     spans = [classes(a) for t, a in page.tags if t == "span"]
     if not any("title-game" in c for c in spans) or not any("title-plain" in c for c in spans):
         fail(name, "the <h1> needs both a title-game and a title-plain span")

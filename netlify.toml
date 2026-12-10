@@ -1,16 +1,33 @@
 [build]
   publish = "."
 
+# Homepage: the card-based portfolio
 [[redirects]]
   from = "/"
+  to = "/Portfolio-Website/portfolio-home.html"
+  status = 200
+
+# The original 8-bit homepage, which the game links to
+[[redirects]]
+  from = "/8bit"
   to = "/Portfolio-Website/portfolio-site.html"
   status = 200
 
-# Unlisted draft of the clean, card-based portfolio homepage
+# Old addresses of the card-based homepage
 [[redirects]]
   from = "/draft"
-  to = "/Portfolio-Website/portfolio-draft.html"
-  status = 200
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/Portfolio-Website/portfolio-draft.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-website/portfolio-draft"
+  to = "/"
+  status = 301
 
 [[redirects]]
   from = "/game"

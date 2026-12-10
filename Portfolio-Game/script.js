@@ -49,10 +49,10 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
     const portfolioBaseUrl = '/Portfolio-Website/';
     const urls = {
         portfolioHome: `${portfolioBaseUrl}portfolio-site.html`, // The main portfolio homepage
-        portfolioLevel1: `${portfolioBaseUrl}portfolio-level-1.html`, // Direct link to the case study page for Level 1
-        portfolioLevel2: `${portfolioBaseUrl}portfolio-level-2.html`, // Direct link to the case study page for Level 2
-        portfolioLevel3: `${portfolioBaseUrl}portfolio-level-3.html`, // Direct link to the case study page for Level 3
-        portfolioLevel4: `${portfolioBaseUrl}portfolio-level-4.html`, // Direct link to the case study page for Level 4
+        portfolioLevel1: `${portfolioBaseUrl}portfolio-level-1.html?view=8bit`, // Direct link to the case study page for Level 1
+        portfolioLevel2: `${portfolioBaseUrl}portfolio-level-2.html?view=8bit`, // Direct link to the case study page for Level 2
+        portfolioLevel3: `${portfolioBaseUrl}portfolio-level-3.html?view=8bit`, // Direct link to the case study page for Level 3
+        portfolioLevel4: `${portfolioBaseUrl}portfolio-level-4.html?view=8bit`, // Direct link to the case study page for Level 4
         linkedIn: 'https://www.linkedin.com/in/dylanromero/'
     };
 

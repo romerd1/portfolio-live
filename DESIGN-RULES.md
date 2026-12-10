@@ -1,8 +1,9 @@
 # Design rules
 
 These rules keep every case study and the card-based homepage looking like one site.
-They apply to `portfolio-level-1…4.html` and `portfolio-draft.html`. The game-style
-homepage (`portfolio-site.html`) and the game itself are older and sit outside them.
+They apply to the homepage (`portfolio-home.html`) and `portfolio-level-1…4.html`. The
+original 8-bit homepage (`portfolio-site.html`, at `/8bit`) and the game itself are older
+and sit outside them.
 
 Check the site against these rules at any time:
 
@@ -38,12 +39,12 @@ It only reads files. Rules it checks automatically are marked ✔.
 
 ## 2. The two views
 
-7. **8-bit view and clean view are the same page.** The clean view (`?view=clean`, and
-   the card homepage) changes one thing only: headings switch from pixel type to
-   Source Sans. Paper, boxes, backdrop, labels and layout are identical. `clean.css`
+7. **Clean view and 8-bit view are the same page.** The clean view is the default. The
+   game and the 8-bit homepage open case studies with `?view=8bit`, which changes one
+   thing only: headings switch from Source Sans to pixel type. Paper, boxes, backdrop, labels and layout are identical. `clean.css`
    may only set heading tokens. ✔
 8. **Two titles per case study.** The top bar holds a game title (`title-game`, shown in
-   the 8-bit view) and a plain title (`title-plain`, shown in the clean view). The plain
+   the 8-bit view) and a plain title (`title-plain`, shown by default). The plain
    title says what the work was, in words a recruiter would search for. ✔
 
 ## 3. How a case study is built
@@ -101,6 +102,6 @@ It only reads files. Rules it checks automatically are marked ✔.
 | `Portfolio-Website/case-study.css` | The design system: tokens, then every block |
 | `Portfolio-Website/clean.css` | The clean view's heading tokens (and nothing else) |
 | `Portfolio-Website/case-study.js` | Footer year, the before/after slider, the arrows |
-| `Portfolio-Website/skin.js` | Turns on the clean view when the address ends `?view=clean` |
+| `Portfolio-Website/skin.js` | Switches a case study to the 8-bit view when the address ends `?view=8bit` |
 | `Portfolio-Website/style.css` | The older shared styles the game-style homepage uses |
 | `check-site.py` | Checks the rules marked ✔ |
