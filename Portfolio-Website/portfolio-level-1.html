@@ -22,13 +22,15 @@
     This is a plain page: change the words right here in the HTML.
     - Pictures are files in /Portfolio-Website/level-1-case-study-1/images/. To swap one, replace the file
       or point the img at a new one.
-    - Each numbered pin on a screenshot is placed with left/top percentages of the picture, and the notes
-      beside it are numbered in the same order.
-    - The look comes from case-study.css (8-bit) and clean.css (the plain version). Nothing is styled here.
+    - Arrows: each note beside a screenshot points at one spot on it. The spot is a "cs-pin" placed with
+      left/top percentages of the picture (left: 0% is the left edge, top: 0% is the top). Pins and notes
+      pair up in order: first pin, first note. To move where an arrow lands, change those two numbers.
+    - Every block is a shared building block from /Portfolio-Website/case-study.css. Nothing is styled
+      in this file, and nothing should be: see /DESIGN-RULES.md.
     - The older poster version of this case study is kept at level-1-case-study-1/poster-version.html.
 -->
 
-<body>
+<body class="cs-page">
 
     <header>
         <div class="container header-container">
@@ -50,15 +52,20 @@
 
                 <!-- HERO -->
                 <div class="cs-hero">
-                    <div class="cs-wrap">
-                        <ul class="cs-tags" aria-label="Topics">
-                            <li>UX Design</li>
-                            <li>Research</li>
-                            <li>Teaching</li>
-                        </ul>
-                        <h2 class="cs-title">When's a good time to interrupt the user?</h2>
-                        <p>This is a case study I teach all my students. I start with real-world, relatable examples, then apply those principles to a storage upsell notification I worked on at Microsoft&mdash;with surprisingly counterintuitive results. The real lesson lies in elevating a one-off UX improvement to repeatable, systems-level impact.</p>
-                        <p class="cs-meta"><span>Client / Univ of Washington</span><span>Year / 2025</span></p>
+                    <div class="cs-wrap cs-hero-grid">
+                        <div>
+                            <ul class="cs-tags" aria-label="Topics">
+                                <li>UX Design</li>
+                                <li>Research</li>
+                                <li>Teaching</li>
+                            </ul>
+                            <h2 class="cs-title">When's a good time to interrupt the user?</h2>
+                            <p>This is a case study I teach all my students. I start with real-world, relatable examples, then apply those principles to a storage upsell notification I worked on at Microsoft&mdash;with surprisingly counterintuitive results. The real lesson lies in elevating a one-off UX improvement to repeatable, systems-level impact.</p>
+                            <p class="cs-meta"><span>Client / Univ of Washington</span><span>Year / 2025</span></p>
+                    
+                        </div>
+                        <img class="cs-hero-pic" src="/Portfolio-Website/thumbs/uw-building.jpg"
+                            alt="8-bit university building" width="960" height="541">
                     </div>
                 </div>
 
@@ -120,7 +127,7 @@
                                     alt="File Explorer with a banner across the top: Get the best deal on your cloud storage with OneDrive, with Learn More and Not now buttons"
                                     width="823" height="703" loading="lazy">
                                 <span class="cs-stamp">Before</span>
-                                <span class="cs-pin" style="left: 39.8%; top: 32.2%;" aria-hidden="true">1</span>
+                                <span class="cs-pin" style="left: 39%; top: 32.2%;" aria-hidden="true">1</span>
                                 <span class="cs-pin" style="left: 35.8%; top: 46.4%;" aria-hidden="true">2</span>
                                 <span class="cs-pin" style="left: 29.9%; top: 82.2%;" aria-hidden="true">3</span>
                             </div>
@@ -196,7 +203,7 @@
 
                 <!-- LESSONS LEARNED -->
                 <section aria-labelledby="cs-lessons-learned">
-                    <div class="cs-wrap cs-portrait">
+                    <div class="cs-wrap cs-split is-flipped">
                         <div class="cs-media">
                             <img src="/Portfolio-Website/level-1-case-study-1/images/lessons-portrait.jpg"
                                 alt="8-bit portrait of Dylan holding a mug with a Microsoft logo" width="1024"
@@ -262,10 +269,7 @@
         </div>
     </footer>
 
-    <script>
-        // --- Footer Year ---
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+    <script src="/Portfolio-Website/case-study.js"></script>
 
 </body>
 

@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" class="clean" data-page="home">
+<html lang="en" class="clean">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Dylan Romero - Content Design Portfolio</title>
+    <meta name="description" content="UX Leader | Content Design/Engineering | AI Systems &amp; Strategy">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Source+Sans+Pro:wght@400;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="/Portfolio-Website/style.css">
+    <link rel="stylesheet" href="/Portfolio-Website/case-study.css">
     <link rel="stylesheet" href="/Portfolio-Website/clean.css">
 </head>
 
-<body>
+<body class="cs-page">
 
     <header>
         <div class="container header-container">
@@ -23,7 +25,7 @@
                 <h1>Dylan Romero</h1>
                 <p>UX Leader | Content Design/Engineering | AI Systems &amp; Strategy</p>
             </div>
-            <nav class="dr-nav" aria-label="Page sections">
+            <nav class="cs-nav" aria-label="Page sections">
                 <ul>
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li><a href="#about">About Me</a></li>
@@ -36,18 +38,20 @@
         </div>
     </header>
 
-    <main>
-        <section id="portfolio" class="dr-section">
-            <div class="container">
-                <h2>Portfolio</h2>
-                <p class="dr-lede">Selected works. Click an item to view the case study.</p>
-                <ul class="dr-cards">
+    <main class="cs">
+        <div class="cs-shell">
+            <div class="cs-case">
+        <section id="portfolio" aria-labelledby="h-portfolio">
+            <div class="cs-wrap">
+                <h2 id="h-portfolio">Portfolio</h2>
+                <p class="cs-lede">Selected works. Click an item to view the case study.</p>
+                <ul class="cs-works">
                     <li>
-                        <a href="/Portfolio-Website/portfolio-level-1.html?view=clean" class="dr-card">
+                        <a href="/Portfolio-Website/portfolio-level-1.html?view=clean" class="cs-work">
                             <img src="/Portfolio-Website/thumbs/uw-building.jpg" alt="8-bit university building"
                                 width="960" height="541">
-                            <div class="dr-card-body">
-                                <p class="dr-tag">Level 1</p>
+                            <div class="cs-work-body">
+                                <p class="cs-eyebrow">Level 1</p>
                                 <h3>Teaching content design at the University of Washington</h3>
                                 <p>A case study I teach all my students: a storage upsell notification I worked on
                                     at Microsoft, with surprisingly counterintuitive results.</p>
@@ -55,11 +59,11 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/Portfolio-Website/portfolio-level-2.html?view=clean" class="dr-card">
+                        <a href="/Portfolio-Website/portfolio-level-2.html?view=clean" class="cs-work">
                             <img src="/Portfolio-Website/thumbs/ai-transformation.jpg"
                                 alt="8-bit image of a happy person with robotic AI gloves on" width="960" height="524">
-                            <div class="dr-card-body">
-                                <p class="dr-tag">Level 2</p>
+                            <div class="cs-work-body">
+                                <p class="cs-eyebrow">Level 2</p>
                                 <h3>Turning office hours into an AI knowledge engine</h3>
                                 <p>How I redefined an old, dusty way of working to meet the moment and achieve
                                     concrete results.</p>
@@ -67,23 +71,23 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/Portfolio-Website/portfolio-level-3.html?view=clean" class="dr-card">
+                        <a href="/Portfolio-Website/portfolio-level-3.html?view=clean" class="cs-work">
                             <img src="/Portfolio-Website/thumbs/microsoft-community.jpg"
                                 alt="8-bit microsoft logo with connected profile headshots" width="960" height="541">
-                            <div class="dr-card-body">
-                                <p class="dr-tag">Level 3</p>
+                            <div class="cs-work-body">
+                                <p class="cs-eyebrow">Level 3</p>
                                 <h3>Co-leading Microsoft's content design community</h3>
                                 <p>250+ designers. Learning programming that meets them where they are.</p>
                             </div>
                         </a>
                     </li>
                     <li>
-                        <a href="/Portfolio-Website/portfolio-level-4.html?view=clean" class="dr-card">
+                        <a href="/Portfolio-Website/portfolio-level-4.html?view=clean" class="cs-work">
                             <img src="/Portfolio-Website/ai-spend-8bit.png"
                                 alt="8-bit dashboard of AI spend with a magnifying glass over one bar, a coin and a cost label"
                                 width="1408" height="792">
-                            <div class="dr-card-body">
-                                <p class="dr-tag">Level 4</p>
+                            <div class="cs-work-body">
+                                <p class="cs-eyebrow">Level 4</p>
                                 <h3>Content design for an enterprise AI cost, usage and access app</h3>
                                 <p>So business leaders could trust what every number meant.</p>
                             </div>
@@ -93,11 +97,11 @@
             </div>
         </section>
 
-        <section id="about" class="dr-section">
-            <div class="container">
-                <h2>About me</h2>
-                <div class="dr-split">
-                    <div class="dr-prose">
+        <section id="about" aria-labelledby="h-about">
+            <div class="cs-wrap">
+                <h2 id="h-about">About me</h2>
+                <div class="cs-split">
+                    <div class="cs-prose">
                         <p>Howdy! I'm the kind of guy who will add a skateboard to his portfolio-cum-video-game
                             character to avoid spending extra time creating a sprite sheet. Do I skate? No; I barely
                             know what an ollie is.</p>
@@ -112,18 +116,23 @@
                             the University of Washington, where students laugh at my jokes solely because they're
                             funny and not because I hold power over their grades.</p>
                     </div>
-                    <img src="/Portfolio-Website/thumbs/dylan-about-me.jpg" alt="Dylan Romero - Headshot"
-                        class="dr-portrait" width="720" height="1165">
+                    <div class="cs-media">
+                        <img src="/Portfolio-Website/thumbs/dylan-about-me.jpg" alt="Dylan Romero - Headshot"
+                            width="720" height="1165" loading="lazy">
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="tutorial" class="dr-section">
-            <div class="container">
-                <h2>Play the game version of my portfolio</h2>
-                <div class="dr-split is-game">
-                    <img src="/Portfolio-Website/Dylan-character.png" alt="Game Character Sprite" class="dr-sprite">
-                    <div class="dr-prose">
+        <section id="tutorial" aria-labelledby="h-tutorial">
+            <div class="cs-wrap">
+                <h2 id="h-tutorial">Play the game version of my portfolio</h2>
+                <div class="cs-split is-flipped is-narrow-pic">
+                    <div class="cs-media is-bare">
+                        <img src="/Portfolio-Website/Dylan-character.png" alt="Game Character Sprite"
+                            width="267" height="267" loading="lazy">
+                    </div>
+                    <div class="cs-prose">
                         <p>If you arrived here from the game version of this portfolio, welcome! Good design leverages
                             existing mental models. In the case of my porfoli-game (gamefolio?) I used
                             <a href="https://www.nngroup.com/articles/skeuomorphism/" target="_blank"
@@ -142,10 +151,10 @@
             </div>
         </section>
 
-        <section id="facts" class="dr-section">
-            <div class="container">
-                <h2>Fun facts</h2>
-                <div class="dr-prose">
+        <section id="facts" aria-labelledby="h-facts">
+            <div class="cs-wrap">
+                <h2 id="h-facts">Fun facts</h2>
+                <div class="cs-prose">
                     <p>Donkey Kong is often credited as the first platformer, but the lesser-known game called Space
                         Panic is the real OG (released about a year earlier in 1980). In that game you could climb
                         ladders, but you couldn't jump. 40+ years later, Dylan Romero's portfolio finally added the
@@ -153,6 +162,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </div>
     </main>
 
     <footer>
@@ -162,10 +173,7 @@
         </div>
     </footer>
 
-    <script>
-        // --- Footer Year ---
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+    <script src="/Portfolio-Website/case-study.js"></script>
 
 </body>
 

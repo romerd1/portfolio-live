@@ -1,34 +1,189 @@
 /* ==========================================================================
-   Case study building blocks (8-bit skin)
-   Used by Level 1 and Level 4. Everything is scoped under .cs so nothing
-   leaks into the rest of the site. The readable "clean" skin restyles these
-   same classes in clean.css, so a page built from them gets both looks.
+   Site design system
+   One stylesheet for every case study and for the card-based homepage.
+   The rules it follows are written down in /DESIGN-RULES.md.
+
+   1. Tokens       every colour, size and space the site is allowed to use
+   2. Page chrome  top bar, footer, the paper panel
+   3. Type         headings, labels, reading text
+   4. Blocks       cards, grids, hero, pictures, annotated screenshots...
+   5. Small screens
+
+   Everything is scoped under .cs-page (the <body>) or .cs (the <main>), so
+   nothing here touches the game-style homepage.
 
    To build a new case study: copy a section from an existing page and change
-   the words. Colours and fonts are the custom properties just below.
+   the words. Never add colours, fonts or sizes in the page itself.
    ========================================================================== */
 
-.cs {
-    --ground: #f6eecf;      /* paper */
-    --ink: #1c1008;         /* text */
-    --dark: #2c1a08;        /* dark panels and frames */
-    --slate: #6b5230;       /* secondary text */
-    --accent: #c83018;      /* pixel red */
-    --accent-soft: #ffd479; /* gold, for labels on dark panels */
-    --good: #2d7a1a;        /* green: the "after" state, as on Level 2 */
-    --card: #f5ebd0;
-    --card-deep: #ead9ad;
-    --cream: #fff8e4;       /* text on dark panels */
-    --muted: #d7c7a3;       /* secondary text on dark panels */
-    --line: #9d895e;
-    --shadow-color: #89764f;
-    --radius: 0;
-    --shadow: 5px 5px 0 var(--shadow-color);
-    --serif: 'Press Start 2P', monospace;          /* display face */
-    --sans: 'Source Sans Pro', Arial, sans-serif;  /* reading face */
+/* 1. Tokens
+   ========================================================================== */
+:root {
+    /* Colour */
+    --paper: #f6eecf;         /* the light brown page */
+    --card: #fffaec;          /* boxes sitting on the paper */
+    --card-deep: #ead9ad;     /* asides, hover and selected states */
+    --ink: #1c1008;           /* text */
+    --ink-soft: #6b5230;      /* secondary text */
+    --dark: #2c1a08;          /* dark panels, frames, the top bar */
+    --on-dark: #fff8e4;       /* text on dark */
+    --on-dark-soft: #d7c7a3;  /* secondary text on dark */
+    --gold: #ffd479;          /* labels on dark only */
+    --red: #c83018;           /* accent, problems, "before" */
+    --green: #2d7a1a;         /* good results, "after" */
+    --green-tint: #e3ecc4;
+    --line: #9d895e;          /* box borders and dividers */
+    --shade: #89764f;         /* hard shadows */
+
+    /* Space: use only these steps */
+    --s-1: 8px;
+    --s-2: 16px;
+    --s-3: 24px;
+    --s-4: 32px;
+    --s-5: 48px;
+    --s-6: 64px;
+
+    /* Boxes: square corners, solid borders, hard shadows */
+    --frame: 4px;                              /* the paper panel */
+    --edge: 3px;                               /* every box inside it */
+    --shadow: 5px 5px 0 var(--shade);
+    --shadow-panel: 8px 8px 0 rgba(0, 0, 0, 0.3);
+    --shadow-key: 4px 4px 0 var(--dark);       /* buttons */
+
+    /* Type: two faces only */
+    --pixel: 'Press Start 2P', monospace;          /* labels, and headings in the 8-bit view */
+    --read: 'Source Sans Pro', Arial, sans-serif;  /* everything you read */
+
+    /* Headings. These are the only values the clean view changes (see clean.css). */
+    --head-font: var(--pixel);
+    --head-weight: 400;
+    --title-size: clamp(1.15rem, 3.2vw, 1.8rem);   /* the big title in the hero */
+    --title-line: 1.5;
+    --h2-size: clamp(0.95rem, 2vw, 1.2rem);        /* section headings */
+    --h2-line: 1.6;
+    --fig-size: 1.05rem;                           /* big numbers */
+    --fig-line: 1.5;
+    --display-size: 0.85rem;                       /* short display phrases */
+    --display-line: 1.7;
+    --bar-size: clamp(0.8rem, 1.8vw, 1.1rem);      /* the title in the top bar */
+    --bar-line: 1.5;
+
+    /* Reading sizes */
+    --text: 1.1rem;
+    --text-l: 1.25rem;       /* ledes */
+    --text-xl: 1.6rem;       /* statements and pull-out lines */
+    --text-s: 0.95rem;       /* notes and captions */
+    --label: 0.6rem;         /* pixel labels, always uppercase */
+}
+
+/* 2. Page chrome
+   ========================================================================== */
+.cs-page {
+    padding-top: 0;
     color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1.1rem;
+}
+
+.cs-page .container {
+    max-width: 1020px;
+    padding: 0 var(--s-2);
+}
+
+.cs-page > header {
+    margin-bottom: var(--s-4);
+    padding: var(--s-2) 0;
+    border-bottom: var(--frame) solid #000;
+    background: var(--dark);
+    color: var(--on-dark);
+}
+
+.cs-page > header h1 {
+    color: var(--on-dark);
+    font-family: var(--head-font);
+    font-size: var(--bar-size);
+    font-weight: var(--head-weight);
+    line-height: var(--bar-line);
+}
+
+.cs-page > header .header-title p {
+    margin-top: 4px;
+    color: var(--on-dark-soft);
+    font-size: var(--text-s);
+}
+
+.cs-page .nav-btn,
+.cs-page .back-to-game-btn {
+    padding: 12px 14px;
+    border: var(--edge) solid #000;
+    background: var(--card);
+    box-shadow: 4px 4px 0 #000;
+    color: var(--ink);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    line-height: 1.4;
+}
+
+.cs-page .nav-btn:hover,
+.cs-page .back-to-game-btn:hover {
+    background: var(--card-deep);
+    color: var(--ink);
+}
+
+.cs-page a:focus-visible {
+    outline: 4px dashed var(--red);
+    outline-offset: 4px;
+}
+
+.cs-page > header a:focus-visible {
+    outline-color: var(--gold);
+}
+
+.cs-page > footer {
+    margin-top: var(--s-5);
+    border-top: var(--frame) solid #000;
+    background: var(--dark);
+    color: var(--on-dark-soft);
+}
+
+/* Section links in the top bar (homepage) */
+.cs-page .cs-nav {
+    position: static;
+    z-index: auto;
+    width: auto;
+    padding: 0;
+    background: none;
+}
+
+.cs-page .cs-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    text-align: left;
+}
+
+.cs-page .cs-nav li {
+    display: block;
+    margin: 0;
+}
+
+.cs-page .cs-nav a {
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    color: var(--on-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cs-page .cs-nav a:hover {
+    border-bottom-color: var(--gold);
+    color: var(--gold);
+}
+
+/* The paper panel */
+.cs {
+    display: block;
+    color: var(--ink);
+    font-family: var(--read);
+    font-size: var(--text);
     line-height: 1.6;
 }
 
@@ -37,108 +192,170 @@
     box-sizing: border-box;
 }
 
-.cs a {
-    color: var(--accent);
-}
-
-.cs-shell {
+.cs .cs-shell {
     width: min(1020px, calc(100% - 32px));
-    margin: 0 auto 30px;
+    margin: 0 auto;
 }
 
-.cs-case {
-    border: 4px solid var(--dark);
-    background: var(--ground);
-    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.22);
+.cs .cs-case {
+    border: var(--frame) solid var(--dark);
+    background: var(--paper);
+    box-shadow: var(--shadow-panel);
 }
 
-.cs-wrap {
-    padding: 0 32px;
+.cs .cs-wrap {
+    padding: 0 var(--s-4);
 }
 
 /* The shared stylesheet turns every <section> into a white rounded card. Undo that here. */
 .cs section {
     margin: 0;
-    padding: 54px 0;
-    border-top: 3px dotted var(--line);
+    padding: var(--s-5) 0;
+    border-top: var(--edge) dotted var(--line);
     border-radius: 0;
     background: transparent;
     box-shadow: none;
     color: var(--ink);
 }
 
+.cs .cs-case > section:first-child {
+    border-top: 0;
+}
+
+/* 3. Type
+   ========================================================================== */
 .cs h2,
 .cs h3 {
-    margin: 0 0 16px;
+    margin: 0 0 var(--s-2);
     color: var(--ink);
     text-align: left;
 }
 
 .cs h2 {
-    font-family: var(--serif);
-    font-size: clamp(0.95rem, 2vw, 1.2rem);
-    font-weight: 400;
-    line-height: 1.6;
+    font-family: var(--head-font);
+    font-size: var(--h2-size);
+    font-weight: var(--head-weight);
+    line-height: var(--h2-line);
 }
 
 .cs h3 {
-    margin-bottom: 6px;
-    font-family: var(--sans);
+    margin-bottom: var(--s-1);
+    font-family: var(--read);
     font-size: 1.2rem;
     font-weight: 700;
     line-height: 1.3;
 }
 
 .cs p {
-    margin: 0 0 12px;
+    margin: 0 0 var(--s-2);
 }
 
-.cs ul {
+.cs p:last-child {
+    margin-bottom: 0;
+}
+
+.cs ul,
+.cs ol {
     margin: 0;
 }
 
-.cs-eyebrow {
+.cs a {
+    color: var(--red);
+}
+
+.cs a:hover {
+    color: var(--ink);
+}
+
+/* Reading text never runs wider than this */
+.cs .cs-wrap > p,
+.cs .cs-prose {
+    max-width: 46rem;
+}
+
+/* A section heading used below the main one, inside the same story */
+.cs h3.cs-subhead {
+    margin-bottom: var(--s-2);
+    font-family: var(--head-font);
+    font-size: var(--h2-size);
+    font-weight: var(--head-weight);
+    line-height: var(--h2-line);
+}
+
+/* Pixel label above a heading */
+.cs .cs-eyebrow {
     margin: 0 0 12px;
-    color: var(--slate);
-    font-family: var(--serif);
-    font-size: 0.6rem;
+    color: var(--ink-soft);
+    font-family: var(--pixel);
+    font-size: var(--label);
     line-height: 1.6;
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
-.cs-eyebrow.is-accent {
-    color: var(--accent);
+.cs .cs-eyebrow.is-accent {
+    color: var(--red);
 }
 
-.cs-eyebrow.is-good {
-    color: var(--good);
+.cs .cs-eyebrow.is-good {
+    color: var(--green);
 }
 
-.cs-eyebrow.is-spaced {
-    margin-top: 20px;
+.cs .cs-eyebrow.is-spaced {
+    margin-top: var(--s-3);
 }
 
-.cs-lede {
-    max-width: 720px;
-    color: var(--slate);
-    font-size: 1.2rem;
+.cs .cs-lede {
+    max-width: 46rem;
+    color: var(--ink-soft);
+    font-size: var(--text-l);
 }
 
-.cs-card {
-    padding: 24px;
-    border: 3px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--card);
-    box-shadow: var(--shadow);
+/* A sentence that stands on its own. Always the reading face: pixel type is for labels and headings. */
+.cs .cs-statement {
+    margin: 0;
+    font-family: var(--read);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.3;
 }
 
-.cs-card p {
-    color: var(--slate);
+.cs .cs-statement.is-centered {
+    max-width: 44rem;
+    margin: 0 auto;
+    text-align: center;
 }
 
-.cs-card.is-after {
-    border-color: var(--good);
+/* A few words made big, in the display face */
+.cs .cs-feature,
+.cs .cs-card .cs-feature {
+    margin: var(--s-3) 0 0;
+    color: var(--red);
+    font-family: var(--head-font);
+    font-size: var(--title-size);
+    font-weight: var(--head-weight);
+    line-height: var(--title-line);
+    text-align: center;
+}
+
+.cs .cs-callout {
+    max-width: 46rem;
+    margin: var(--s-4) 0 0;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cs .cs-callout strong {
+    color: var(--red);
+}
+
+.cs .cs-test {
+    max-width: 46rem;
+    margin: var(--s-4) 0 0;
+    font-size: var(--text-l);
+    font-weight: 700;
+    line-height: 1.4;
 }
 
 .cs .cs-strong-copy {
@@ -147,117 +364,232 @@
 }
 
 .cs .cs-quiet-copy {
-    color: var(--slate);
+    color: var(--ink-soft);
 }
 
-.cs-grid {
+.cs .cs-note {
+    margin: 0;
+    padding: var(--s-3) 0 0;
+    color: var(--ink-soft);
+    font-size: var(--text-s);
+}
+
+.cs .cs-caption {
+    margin: var(--s-3) 0 0;
+    color: var(--ink-soft);
+    font-size: var(--text);
+}
+
+/* 4. Blocks
+   ========================================================================== */
+
+/* Boxes */
+.cs .cs-card {
+    padding: var(--s-3);
+    border: var(--edge) solid var(--line);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.cs .cs-card p {
+    color: var(--ink-soft);
+}
+
+.cs .cs-card.is-after {
+    border-color: var(--green);
+}
+
+.cs .cs-card.is-top-accent {
+    border-top: 6px solid var(--red);
+}
+
+/* A centred box for one big moment in the story */
+.cs .cs-card.is-feature {
+    padding: var(--s-5) var(--s-4);
+    background: var(--card-deep);
+}
+
+/* A dark box, for the one thing in a section that must not be missed */
+.cs .cs-panel {
+    margin-top: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border: var(--edge) solid var(--dark);
+    background: var(--dark);
+    box-shadow: var(--shadow);
+    color: var(--on-dark);
+}
+
+.cs .cs-panel h3,
+.cs .cs-panel .cs-eyebrow {
+    color: var(--gold);
+}
+
+.cs .cs-panel p,
+.cs .cs-panel li {
+    color: var(--on-dark);
+}
+
+.cs .cs-panel ul {
+    padding-left: 20px;
+}
+
+.cs .cs-panel li + li {
+    margin-top: var(--s-1);
+}
+
+.cs .cs-panel p:last-child {
+    font-size: var(--text-l);
+}
+
+/* Grids */
+.cs .cs-grid {
     display: grid;
-    gap: 20px;
+    gap: var(--s-3);
 }
 
-.cs-grid.is-top {
+.cs .cs-grid.is-top {
     align-items: start;
 }
 
-.cs-grid.cols-2 {
+.cs .cs-grid.cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.cs-grid.cols-3 {
+.cs .cs-grid.cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.cs-grid.cols-4 {
+.cs .cs-grid.cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.cs-gap-top {
-    margin-top: 28px;
+.cs .cs-gap-top {
+    margin-top: var(--s-4);
+}
+
+.cs .cs-gap-bottom {
+    margin-bottom: var(--s-4);
 }
 
 /* Buttons */
-.cs-btn {
+.cs .cs-btn {
     padding: 12px 16px;
-    border: 3px solid var(--dark);
-    border-radius: var(--radius);
+    border: var(--edge) solid var(--dark);
+    border-radius: 0;
     background: var(--card);
-    box-shadow: 4px 4px 0 var(--dark);
+    box-shadow: var(--shadow-key);
     color: var(--ink);
-    font-family: var(--serif);
-    font-size: 0.62rem;
+    font-family: var(--pixel);
+    font-size: var(--label);
     line-height: 1.4;
     cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.cs-btn:hover {
+.cs .cs-btn:hover {
     background: var(--card-deep);
 }
 
-.cs-btn[aria-pressed="true"],
-.cs-btn[aria-selected="true"] {
+.cs .cs-btn[aria-pressed="true"],
+.cs .cs-btn[aria-selected="true"] {
     background: var(--dark);
-    box-shadow: 2px 2px 0 var(--shadow-color);
-    color: var(--cream);
+    box-shadow: 2px 2px 0 var(--shade);
+    color: var(--on-dark);
     transform: translate(2px, 2px);
 }
 
 .cs button:focus-visible,
 .cs summary:focus-visible,
 .cs [tabindex]:focus-visible {
-    outline: 4px dashed var(--accent);
+    outline: 4px dashed var(--red);
     outline-offset: 4px;
 }
 
-/* Hero */
-.cs-hero {
-    padding: 64px 0 58px;
+/* Hero: the dark panel that opens every case study */
+.cs .cs-hero {
+    padding: var(--s-6) 0 var(--s-5);
     background:
         repeating-linear-gradient(0deg, rgba(255, 248, 228, 0.035) 0 2px, transparent 2px 6px),
         var(--dark);
-    color: var(--cream);
+    color: var(--on-dark);
 }
 
-.cs-hero .cs-eyebrow {
+.cs .cs-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--s-5);
+    align-items: center;
+}
+
+.cs .cs-hero-pic {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--edge) solid var(--on-dark);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+}
+
+.cs .cs-hero .cs-eyebrow {
     display: inline-block;
-    margin-bottom: 22px;
+    margin-bottom: var(--s-3);
     padding: 8px 10px;
-    background: var(--accent);
-    color: var(--cream);
+    background: var(--red);
+    color: var(--on-dark);
+    font-size: var(--label);
+}
+
+.cs .cs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+    margin: 0 0 var(--s-3);
+    padding: 0;
+    list-style: none;
+}
+
+.cs .cs-tags li {
+    padding: 8px 10px;
+    background: var(--red);
+    color: var(--on-dark);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    line-height: 1.6;
+    text-transform: uppercase;
 }
 
 .cs .cs-title {
-    max-width: 760px;
-    margin: 0 0 20px;
-    color: var(--cream);
-    font-family: var(--serif);
-    font-size: clamp(1.15rem, 3.4vw, 1.9rem);
-    font-weight: 400;
-    line-height: 1.5;
-    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    margin: 0 0 var(--s-3);
+    color: var(--on-dark);
+    font-family: var(--head-font);
+    font-size: var(--title-size);
+    font-weight: var(--head-weight);
+    line-height: var(--title-line);
 }
 
-.cs-hero p {
-    max-width: 640px;
-    color: var(--cream);
-    font-size: 1.25rem;
+.cs .cs-hero p {
+    max-width: 40rem;
+    color: var(--on-dark);
+    font-size: var(--text-l);
 }
 
-.cs-hero .cs-meta {
-    margin-top: 22px;
-    color: var(--muted);
+.cs .cs-hero .cs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--s-4);
+    margin-top: var(--s-3);
+    color: var(--on-dark-soft);
     font-size: 1rem;
 }
 
-.cs-hero-art {
+.cs .cs-hero-art {
     display: flex;
     flex-direction: column;
     gap: 10px;
     max-width: 520px;
-    margin-top: 36px;
+    margin-top: var(--s-4);
 }
 
-.cs-hero-art span {
+.cs .cs-hero-art span {
     display: block;
     height: 12px;
     background: rgba(255, 248, 228, 0.22);
@@ -265,26 +597,26 @@
     animation: cs-tidy 1.2s steps(8, end) both;
 }
 
-.cs-hero-art span:nth-child(odd) {
-    background: var(--accent-soft);
+.cs .cs-hero-art span:nth-child(odd) {
+    background: var(--gold);
 }
 
-.cs-hero-art span:nth-child(1) {
+.cs .cs-hero-art span:nth-child(1) {
     width: 92%;
     animation-delay: 0.05s;
 }
 
-.cs-hero-art span:nth-child(2) {
+.cs .cs-hero-art span:nth-child(2) {
     width: 64%;
     animation-delay: 0.15s;
 }
 
-.cs-hero-art span:nth-child(3) {
+.cs .cs-hero-art span:nth-child(3) {
     width: 80%;
     animation-delay: 0.25s;
 }
 
-.cs-hero-art span:nth-child(4) {
+.cs .cs-hero-art span:nth-child(4) {
     width: 48%;
     animation-delay: 0.35s;
 }
@@ -301,61 +633,58 @@
     }
 }
 
-/* Tiles */
-.cs-tile .cs-fig {
+/* Tiles: a big number or word, a label, one line of explanation */
+.cs .cs-tile .cs-fig {
     margin-bottom: 12px;
     color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1rem;
-    line-height: 1.5;
+    font-family: var(--head-font);
+    font-size: var(--fig-size);
+    font-weight: var(--head-weight);
+    line-height: var(--fig-line);
 }
 
-.cs-tile p {
+.cs .cs-tile .cs-fig.is-good {
+    color: var(--green);
+}
+
+.cs .cs-tile .cs-fig.is-bad {
+    color: var(--red);
+}
+
+.cs .cs-tile h3 {
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+}
+
+.cs .cs-tile p {
     margin: 0;
     font-size: 1rem;
 }
 
-.cs .cs-callout {
-    max-width: 860px;
-    margin: 40px 0 0;
-    font-family: var(--serif);
-    font-size: clamp(0.8rem, 1.7vw, 1rem);
-    line-height: 1.9;
-}
-
-.cs-callout strong {
-    color: var(--accent);
-    font-weight: 400;
-}
-
-/* Problem cards */
-.cs-problem-card {
-    border-top: 6px solid var(--accent);
-}
-
-.cs-num {
+/* A numbered box */
+.cs .cs-num {
     margin-bottom: 14px;
-    color: var(--accent);
-    font-family: var(--serif);
-    font-size: 1.25rem;
+    color: var(--red);
+    font-family: var(--pixel);
+    font-size: 1.1rem;
     line-height: 1.2;
 }
 
-/* Approach steps */
-.cs-steps {
-    margin: 8px 0 0;
+/* Numbered steps */
+.cs .cs-steps {
+    margin: var(--s-1) 0 0;
     padding: 0;
     list-style: none;
     counter-reset: s;
 }
 
-.cs-steps li {
+.cs .cs-steps li {
     position: relative;
-    padding: 0 0 22px 58px;
+    padding: 0 0 var(--s-3) 58px;
     counter-increment: s;
 }
 
-.cs-steps li::before {
+.cs .cs-steps li::before {
     content: counter(s);
     position: absolute;
     top: 0;
@@ -364,270 +693,774 @@
     place-items: center;
     width: 38px;
     height: 38px;
-    background: var(--accent);
+    background: var(--red);
     box-shadow: 3px 3px 0 var(--dark);
-    color: var(--cream);
-    font-family: var(--serif);
+    color: var(--on-dark);
+    font-family: var(--pixel);
     font-size: 0.8rem;
 }
 
-.cs-steps p {
-    color: var(--slate);
+.cs .cs-steps p {
+    color: var(--ink-soft);
 }
 
-/* Naming explorer */
-.cs-names {
+/* A plain numbered list with a bold opening phrase */
+.cs .cs-numbered {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.cs .cs-numbered li {
+    margin-bottom: var(--s-2);
+    padding-left: 4px;
+}
+
+.cs .cs-numbered li::marker {
+    font-weight: 700;
+}
+
+.cs .cs-lead {
+    color: var(--red);
+    font-weight: 700;
+}
+
+/* Timeline: dated boxes joined by a line */
+.cs .cs-timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-3);
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cs .cs-timeline::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 0;
+    left: 0;
+    height: var(--edge);
+    background: var(--line);
+}
+
+.cs .cs-timeline li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs .cs-when {
+    align-self: flex-start;
+    margin: 0 0 var(--s-2) var(--s-3);
+    padding: 8px 12px;
+    border: 2px solid var(--on-dark);
+    background: var(--red);
+    box-shadow: 3px 3px 0 var(--dark);
+    color: var(--on-dark);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    line-height: 1.4;
+}
+
+.cs .cs-timeline .cs-card {
+    flex: 1;
+}
+
+/* Levels: a badge and what it means */
+.cs .cs-tiers {
+    display: grid;
+    gap: var(--s-2);
+    margin: var(--s-3) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cs .cs-tiers li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-3);
+    align-items: center;
+    padding: var(--s-2) var(--s-3);
+    border: var(--edge) solid var(--line);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.cs .cs-badge {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: var(--edge) solid var(--dark);
+    background: var(--gold);
+    box-shadow: 3px 3px 0 var(--dark);
+    color: var(--ink);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    line-height: 1.7;
+    text-align: center;
+}
+
+.cs .cs-tiers strong {
+    display: block;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.cs .cs-tiers li > span:last-child > span {
+    color: var(--ink-soft);
+}
+
+/* Pictures */
+.cs .cs-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--edge) solid var(--dark);
+    box-shadow: var(--shadow);
+}
+
+/* A statement beside a picture. Add is-flipped to put the picture on the left. */
+.cs .cs-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: center;
+}
+
+.cs .cs-example.is-flipped .cs-media {
+    order: -1;
+}
+
+/* Text beside a picture. Add is-flipped to put the picture on the left. */
+.cs .cs-split {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--s-5);
+    align-items: start;
+}
+
+.cs .cs-split.is-flipped {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.cs .cs-split.is-flipped .cs-media {
+    order: -1;
+}
+
+.cs .cs-split.is-narrow-pic {
+    grid-template-columns: minmax(0, 1fr) 180px;
+    align-items: center;
+}
+
+.cs .cs-split.is-narrow-pic.is-flipped {
+    grid-template-columns: 180px minmax(0, 1fr);
+}
+
+.cs .cs-media.is-bare img {
+    border: 0;
+    box-shadow: none;
+}
+
+/* A boxed note with an emoji. Add is-flipped to put the emoji on the right. */
+.cs .cs-aside {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-3);
+    align-items: center;
+    padding: var(--s-4);
+    border: var(--edge) solid var(--line);
+    background: var(--card-deep);
+    box-shadow: var(--shadow);
+}
+
+.cs .cs-aside.is-flipped {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.cs .cs-aside.is-flipped .cs-emoji {
+    order: 2;
+}
+
+.cs .cs-emoji {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border: var(--edge) solid var(--on-dark);
+    background: var(--dark);
+    box-shadow: 4px 4px 0 var(--shade);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.cs .cs-aside p {
+    color: var(--ink-soft);
+}
+
+/* Annotated screenshot: notes with arrows that point at exact spots on the picture.
+   Each .cs-pin marks one spot, placed with left/top percentages of the picture, in the
+   same order as the notes. On wide screens case-study.js draws an arrow from each note
+   to its spot. On narrow screens, or with scripts off, the numbered pins show instead. */
+.cs .cs-shot {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--s-6);
+    align-items: center;
+    margin: 0;
+}
+
+.cs .cs-shot.is-flipped {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.cs .cs-shot.is-flipped .cs-shot-frame {
+    order: 2;
+}
+
+.cs .cs-shot-frame {
+    position: relative;
+    border: var(--edge) solid var(--dark);
+    background: #fff;
+    box-shadow: var(--shadow);
+    line-height: 0;
+}
+
+.cs .cs-shot-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cs .cs-pin,
+.cs .cs-pin-list li::before {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--on-dark);
+    background: var(--red);
+    box-shadow: 2px 2px 0 var(--dark);
+    color: var(--on-dark);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.cs .cs-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.cs .cs-stamp {
+    position: absolute;
+    z-index: 2;
+    top: -16px;
+    right: -12px;
+    padding: 9px 11px;
+    border: 2px solid var(--on-dark);
+    background: var(--red);
+    box-shadow: 3px 3px 0 var(--dark);
+    color: var(--on-dark);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.cs .cs-shot.is-after .cs-stamp {
+    right: auto;
+    left: -12px;
+}
+
+.cs .cs-shot.is-after .cs-stamp,
+.cs .cs-shot.is-after .cs-pin,
+.cs .cs-shot.is-after .cs-pin-list li::before,
+.cs .cs-stamp.is-after {
+    background: var(--green);
+}
+
+.cs .cs-pin-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pin;
+}
+
+.cs .cs-pin-list li {
+    position: relative;
+    padding: 14px 16px 14px 60px;
+    border: var(--edge) solid var(--red);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    font-weight: 700;
+    line-height: 1.4;
+    counter-increment: pin;
+}
+
+.cs .cs-shot.is-after .cs-pin-list li {
+    border-color: var(--green);
+}
+
+.cs .cs-pin-list li::before {
+    content: counter(pin);
+    position: absolute;
+    top: 12px;
+    left: 14px;
+}
+
+/* With arrows drawn, the numbers are not needed */
+.cs .cs-shot.has-arrows .cs-pin,
+.cs .cs-shot.has-arrows .cs-pin-list li::before {
+    display: none;
+}
+
+.cs .cs-shot.has-arrows .cs-pin-list li {
+    padding-left: 16px;
+}
+
+.cs .cs-arrows {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.cs .cs-arrows .cs-arrow-under {
+    fill: none;
+    stroke: var(--on-dark);
+    stroke-width: 9;
+    stroke-linejoin: miter;
+}
+
+.cs .cs-arrows .cs-arrow-line {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 3;
+    stroke-linejoin: miter;
+}
+
+.cs .cs-arrows .cs-arrow-head {
+    fill: var(--red);
+    stroke: var(--on-dark);
+    stroke-width: 3;
+    stroke-linejoin: miter;
+    paint-order: stroke;
+}
+
+.cs .cs-shot.is-after .cs-arrow-line {
+    stroke: var(--green);
+}
+
+.cs .cs-shot.is-after .cs-arrow-head {
+    fill: var(--green);
+}
+
+/* Before/after slider: drag to wipe between two pictures */
+.cs .cs-compare {
+    --reveal: 50%;
+    position: relative;
+    overflow: hidden;
+    border: var(--edge) solid var(--dark);
+    background: var(--card-deep);
+    box-shadow: var(--shadow);
+    isolation: isolate;
+    line-height: 0;
+}
+
+.cs .cs-compare:focus-within {
+    outline: 4px dashed var(--red);
+    outline-offset: 5px;
+}
+
+.cs .cs-compare img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.cs .cs-compare img.is-after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+
+.cs .cs-compare-line {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: var(--reveal);
+    width: 4px;
+    transform: translateX(-50%);
+    background: var(--red);
+    box-shadow: 0 0 0 2px var(--on-dark);
+    pointer-events: none;
+}
+
+.cs .cs-compare-handle {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: var(--reveal);
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    transform: translate(-50%, -50%);
+    border: var(--frame) solid var(--on-dark);
+    background: var(--red);
+    box-shadow: 4px 4px 0 rgba(28, 16, 8, 0.45);
+    color: var(--on-dark);
+    font-family: var(--read);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.cs .cs-compare .cs-stamp {
+    z-index: 4;
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    pointer-events: none;
+}
+
+.cs .cs-compare .cs-stamp.is-after {
+    right: auto;
+    left: 14px;
+}
+
+.cs .cs-compare-range {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: ew-resize;
+    opacity: 0.001;
+}
+
+/* Homepage: one card per case study */
+.cs .cs-works {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cs .cs-work {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: var(--edge) solid var(--dark);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.cs .cs-work:hover {
+    box-shadow: 8px 8px 0 var(--shade);
+    color: var(--ink);
+    transform: translate(-3px, -3px);
+}
+
+.cs .cs-work img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-bottom: var(--edge) solid var(--dark);
+    background: #fff;
+    object-fit: cover;
+}
+
+.cs .cs-work-body {
+    padding: var(--s-3);
+}
+
+.cs .cs-work .cs-eyebrow {
+    color: var(--red);
+}
+
+.cs .cs-work h3 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+}
+
+.cs .cs-work p:last-child {
+    color: var(--ink-soft);
+}
+
+/* --- Level 4: naming explorer --- */
+.cs .cs-names {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 20px;
-    margin-top: 24px;
+    gap: var(--s-3);
+    margin-top: var(--s-3);
 }
 
-.cs-name-list {
+.cs .cs-name-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.cs-name-btn {
+.cs .cs-name-btn {
     all: unset;
     box-sizing: border-box;
     padding: 14px 16px;
-    border: 3px solid var(--dark);
+    border: var(--edge) solid var(--dark);
     border-left-width: 10px;
     background: var(--card);
-    box-shadow: 4px 4px 0 var(--shadow-color);
+    box-shadow: 4px 4px 0 var(--shade);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--read);
     font-size: 1.05rem;
     line-height: 1.4;
     cursor: pointer;
 }
 
-.cs-name-btn:hover {
+.cs .cs-name-btn:hover {
     background: var(--card-deep);
 }
 
-.cs-name-btn[aria-selected="true"] {
-    border-left-color: var(--accent);
+.cs .cs-name-btn[aria-selected="true"] {
+    border-left-color: var(--red);
     background: var(--card-deep);
     font-weight: 700;
 }
 
-.cs-name-panel {
-    padding: 28px;
-    border: 3px solid var(--dark);
+.cs .cs-name-panel {
+    padding: var(--s-4);
+    border: var(--edge) solid var(--dark);
     background: var(--dark);
     box-shadow: var(--shadow);
-    color: var(--cream);
+    color: var(--on-dark);
 }
 
-.cs-name-panel .cs-eyebrow {
-    color: var(--accent-soft);
+.cs .cs-name-panel .cs-eyebrow {
+    color: var(--gold);
 }
 
-.cs-name-panel .cs-old {
-    margin-bottom: 20px;
-    color: var(--muted);
+.cs .cs-name-panel .cs-old {
+    margin-bottom: var(--s-3);
+    color: var(--on-dark-soft);
     font-size: 1.15rem;
     text-decoration: line-through;
     text-decoration-thickness: 2px;
 }
 
-.cs-name-panel .cs-new {
-    margin-bottom: 20px;
-    font-family: var(--serif);
-    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
-    line-height: 1.7;
+.cs .cs-name-panel .cs-new {
+    margin-bottom: var(--s-3);
+    font-family: var(--head-font);
+    font-size: var(--display-size);
+    font-weight: var(--head-weight);
+    line-height: var(--display-line);
 }
 
-.cs-name-panel .cs-reason {
+.cs .cs-name-panel .cs-reason {
     margin-bottom: 0;
-    color: var(--cream);
+    color: var(--on-dark);
 }
 
-.cs .cs-test {
-    margin: 32px 0 0;
-    font-family: var(--serif);
-    font-size: clamp(0.72rem, 1.4vw, 0.85rem);
-    line-height: 1.9;
-}
-
-/* Before / after */
-.cs-toggle {
+/* --- Level 4: before / after toggle --- */
+.cs .cs-toggle {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin: 12px 0 24px;
+    margin: 12px 0 var(--s-3);
 }
 
-.cs-ba {
+.cs .cs-ba {
     min-height: 180px;
 }
 
-.cs-ba .cs-copy {
+.cs .cs-ba .cs-copy {
     font-size: 1.3rem;
     line-height: 1.5;
     transition: opacity 0.25s;
 }
 
-.cs-ba[data-state="before"] {
-    border-color: var(--accent);
+.cs .cs-ba[data-state="before"] {
+    border-color: var(--red);
 }
 
-.cs-ba[data-state="before"] #cs-ba-label {
-    color: var(--accent);
+.cs .cs-ba[data-state="before"] #cs-ba-label {
+    color: var(--red);
 }
 
-.cs-ba[data-state="before"] .cs-copy {
-    color: var(--slate);
+.cs .cs-ba[data-state="before"] .cs-copy {
+    color: var(--ink-soft);
 }
 
-.cs-ba[data-state="after"] {
-    border-color: var(--good);
+.cs .cs-ba[data-state="after"] {
+    border-color: var(--green);
 }
 
-.cs-ba[data-state="after"] #cs-ba-label {
-    color: var(--good);
+.cs .cs-ba[data-state="after"] #cs-ba-label {
+    color: var(--green);
 }
 
-.cs-ba[data-state="after"] .cs-copy {
+.cs .cs-ba[data-state="after"] .cs-copy {
     color: var(--ink);
     font-weight: 600;
 }
 
-.cs-why {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 3px dotted var(--line);
-    color: var(--slate);
+.cs .cs-why {
+    margin-top: var(--s-2);
+    padding-top: var(--s-2);
+    border-top: var(--edge) dotted var(--line);
+    color: var(--ink-soft);
     font-size: 1rem;
 }
 
-.cs-why ul {
+.cs .cs-why ul {
     margin: 6px 0 0;
     padding-left: 20px;
 }
 
-.cs-why strong {
+.cs .cs-why strong {
     color: var(--ink);
 }
 
-/* Access model */
-.cs-model {
+/* --- Level 4: access model --- */
+.cs .cs-model {
     display: grid;
     grid-template-columns: minmax(0, 4fr) 48px minmax(0, 3fr);
-    gap: 16px;
+    gap: var(--s-2);
     align-items: stretch;
-    margin-top: 24px;
+    margin-top: var(--s-3);
 }
 
-.cs-parts {
+.cs .cs-parts {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-.cs-part {
+.cs .cs-part {
     all: unset;
     box-sizing: border-box;
     padding: 14px 18px;
-    border: 3px solid var(--dark);
+    border: var(--edge) solid var(--dark);
     background: var(--card);
-    box-shadow: 4px 4px 0 var(--shadow-color);
+    box-shadow: 4px 4px 0 var(--shade);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--read);
     cursor: pointer;
 }
 
-.cs-part:hover {
+.cs .cs-part:hover {
     background: var(--card-deep);
 }
 
-.cs-part strong {
+.cs .cs-part strong {
     display: block;
     font-size: 1.15rem;
 }
 
-.cs-part span {
-    color: var(--slate);
+.cs .cs-part span {
+    color: var(--ink-soft);
     font-size: 1rem;
 }
 
-.cs-part[aria-pressed="true"] {
-    border-color: var(--accent);
+.cs .cs-part[aria-pressed="true"] {
+    border-color: var(--red);
     background: var(--card-deep);
     box-shadow: 2px 2px 0 var(--dark);
     transform: translate(2px, 2px);
 }
 
-.cs-arrow {
+.cs .cs-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--slate);
+    color: var(--ink-soft);
     font-size: 2rem;
     font-weight: 700;
 }
 
-.cs-policy {
+.cs .cs-policy {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 24px;
-    border: 3px solid var(--dark);
+    padding: var(--s-3);
+    border: var(--edge) solid var(--dark);
     background: var(--dark);
     box-shadow: var(--shadow);
-    color: var(--cream);
+    color: var(--on-dark);
 }
 
-.cs-policy strong {
+.cs .cs-policy strong {
     display: block;
     margin-bottom: 12px;
-    color: var(--accent-soft);
-    font-family: var(--serif);
-    font-size: 0.8rem;
-    font-weight: 400;
-    line-height: 1.6;
+    color: var(--gold);
+    font-family: var(--head-font);
+    font-size: var(--display-size);
+    font-weight: var(--head-weight);
+    line-height: var(--display-line);
 }
 
-.cs-policy p {
+.cs .cs-policy p {
     margin: 0;
-    color: var(--cream);
+    color: var(--on-dark);
     font-size: 1.05rem;
 }
 
 .cs .cs-carried {
-    margin: 22px 0 0;
+    margin: var(--s-3) 0 0;
     font-style: italic;
 }
 
-/* Partial data */
-.cs-label-sample {
+/* --- Level 4: partial data --- */
+.cs .cs-label-sample {
     font-size: 1.3rem;
 }
 
 .cs .cs-points {
-    margin-top: 18px;
+    margin-top: var(--s-2);
     padding-left: 20px;
-    color: var(--slate);
+    color: var(--ink-soft);
 }
 
-.cs-points li {
+.cs .cs-points li {
     margin-bottom: 6px;
 }
 
-.cs-points strong {
+.cs .cs-points strong {
     color: var(--ink);
 }
 
-/* Quiz */
+/* --- Level 4: quiz --- */
 .cs .cs-quiz-title {
-    margin-bottom: 18px;
-    font-family: var(--serif);
-    font-size: 0.85rem;
-    font-weight: 400;
-    line-height: 1.7;
+    margin-bottom: var(--s-2);
+    font-family: var(--head-font);
+    font-size: var(--display-size);
+    font-weight: var(--head-weight);
+    line-height: var(--display-line);
 }
 
 .cs .cs-quiz-q {
@@ -637,133 +1470,114 @@
     font-weight: 600;
 }
 
-.cs-options {
+.cs .cs-options {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.cs-opt {
+.cs .cs-opt {
     all: unset;
     box-sizing: border-box;
     padding: 12px 16px;
-    border: 3px solid var(--dark);
-    background: var(--ground);
-    box-shadow: 4px 4px 0 var(--shadow-color);
+    border: var(--edge) solid var(--dark);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--shade);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--read);
     font-size: 1.05rem;
     cursor: pointer;
 }
 
-.cs-opt:hover {
+.cs .cs-opt:hover {
     background: var(--card-deep);
 }
 
-.cs-opt[aria-disabled="true"] {
+.cs .cs-opt[aria-disabled="true"] {
     box-shadow: none;
     cursor: default;
 }
 
-.cs-opt[aria-disabled="true"]:hover {
-    background: var(--ground);
+.cs .cs-opt[aria-disabled="true"]:hover {
+    background: var(--paper);
 }
 
-.cs-opt.is-right,
-.cs-opt.is-right:hover {
-    border-color: var(--good);
-    background: #e3ecc4;
+.cs .cs-opt.is-right,
+.cs .cs-opt.is-right:hover {
+    border-color: var(--green);
+    background: var(--green-tint);
     font-weight: 700;
 }
 
-.cs-opt.is-dim {
+.cs .cs-opt.is-dim {
     border-color: var(--line);
-    color: var(--slate);
+    color: var(--ink-soft);
 }
 
 .cs .cs-feedback {
     min-height: 1.5em;
-    margin: 16px 0 0;
+    margin: var(--s-2) 0 0;
 }
 
-.cs-quiz-nav {
+.cs .cs-quiz-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 18px;
+    margin-top: var(--s-2);
 }
 
-.cs-progress {
-    color: var(--slate);
-    font-size: 0.95rem;
+.cs .cs-progress {
+    color: var(--ink-soft);
+    font-size: var(--text-s);
 }
 
-/* Outcomes and lessons */
-.cs-measure {
-    margin-top: 28px;
-    padding: 26px 28px;
-    border: 3px solid var(--dark);
-    background: var(--dark);
-    box-shadow: var(--shadow);
-    color: var(--cream);
-}
-
-.cs-measure .cs-eyebrow {
-    color: var(--accent-soft);
-}
-
-.cs-measure p:last-child {
-    margin: 0;
-    font-size: 1.2rem;
-}
-
-.cs-lessons details {
-    margin-bottom: 14px;
-    padding: 16px 20px;
-    border: 3px solid var(--line);
+/* --- Level 4: lessons --- */
+.cs .cs-lessons details {
+    margin-bottom: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    border: var(--edge) solid var(--line);
     background: var(--card);
     box-shadow: var(--shadow);
 }
 
-.cs-lessons summary {
+.cs .cs-lessons summary {
     font-size: 1.15rem;
     font-weight: 700;
     cursor: pointer;
 }
 
-.cs-lessons details p {
+.cs .cs-lessons details p {
     margin: 10px 0 0;
-    color: var(--slate);
+    color: var(--ink-soft);
 }
 
-.cs .cs-note {
-    margin: 0;
-    padding: 22px 0 0;
-    color: var(--slate);
-    font-size: 0.95rem;
-}
-
+/* 5. Small screens
+   ========================================================================== */
 @media (max-width: 860px) {
 
-    .cs-grid.cols-3,
-    .cs-grid.cols-4 {
+    .cs .cs-grid.cols-3,
+    .cs .cs-grid.cols-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 760px) {
-    .cs-shell {
+    .cs-page > header {
+        margin-bottom: var(--s-2);
+    }
+
+    .cs .cs-shell {
         width: min(100% - 16px, 1020px);
     }
 
-    .cs-case {
-        border-width: 3px;
-        box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.2);
+    .cs .cs-case {
+        border-width: var(--edge);
+        box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
     }
 
-    .cs-wrap {
+    .cs .cs-wrap {
         padding: 0 20px;
     }
 
@@ -771,330 +1585,108 @@
         padding: 40px 0;
     }
 
-    .cs-hero {
+    .cs .cs-hero {
         padding: 44px 0 40px;
     }
 
-    .cs-names,
-    .cs-model {
+    .cs .cs-hero-grid,
+    .cs .cs-names,
+    .cs .cs-model,
+    .cs .cs-example,
+    .cs .cs-split,
+    .cs .cs-split.is-flipped,
+    .cs .cs-split.is-narrow-pic,
+    .cs .cs-split.is-narrow-pic.is-flipped,
+    .cs .cs-shot,
+    .cs .cs-shot.is-flipped,
+    .cs .cs-timeline,
+    .cs .cs-works {
         grid-template-columns: 1fr;
+        gap: var(--s-3);
     }
 
-    .cs-arrow {
+    .cs .cs-example.is-flipped .cs-media,
+    .cs .cs-split.is-flipped .cs-media,
+    .cs .cs-shot.is-flipped .cs-shot-frame {
+        order: 0;
+    }
+
+    .cs .cs-split.is-narrow-pic .cs-media {
+        max-width: 180px;
+    }
+
+    .cs .cs-timeline::before {
         display: none;
     }
-}
 
-@media (max-width: 600px) {
+    .cs .cs-when {
+        margin-left: 0;
+    }
 
-    .cs-grid.cols-2,
-    .cs-grid.cols-3,
-    .cs-grid.cols-4 {
+    .cs .cs-arrow {
+        display: none;
+    }
+
+    .cs .cs-aside,
+    .cs .cs-aside.is-flipped {
         grid-template-columns: 1fr;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cs-hero-art span {
-        animation: none;
+        gap: var(--s-2);
+        padding: var(--s-3);
     }
 
-    .cs * {
-        transition: none !important;
-    }
-}
-
-/* ==========================================================================
-   Blocks added for Level 1
-   ========================================================================== */
-
-/* Hero tags and meta line */
-.cs-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 22px;
-    padding: 0;
-    list-style: none;
-}
-
-.cs-tags li {
-    padding: 8px 10px;
-    background: var(--accent);
-    color: var(--cream);
-    font-family: var(--serif);
-    font-size: 0.6rem;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-.cs-hero .cs-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 28px;
-}
-
-/* A statement beside a picture. Add is-flipped to put the picture on the left. */
-.cs-example {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 36px;
-    align-items: center;
-}
-
-.cs-example.is-flipped .cs-media {
-    order: -1;
-}
-
-.cs .cs-statement {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(0.9rem, 1.9vw, 1.15rem);
-    font-weight: 400;
-    line-height: 1.75;
-}
-
-.cs-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 3px solid var(--dark);
-    box-shadow: var(--shadow);
-}
-
-/* A boxed note with an emoji. Add is-flipped to put the emoji on the right. */
-.cs-aside {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 26px;
-    align-items: center;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 28px;
-    border: 3px solid var(--line);
-    background: var(--card-deep);
-    box-shadow: var(--shadow);
-}
-
-.cs-aside.is-flipped {
-    grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.cs-aside.is-flipped .cs-emoji {
-    order: 2;
-}
-
-.cs-emoji {
-    display: grid;
-    place-items: center;
-    width: 76px;
-    height: 76px;
-    border: 3px solid var(--cream);
-    background: var(--dark);
-    box-shadow: 4px 4px 0 var(--shadow-color);
-    font-size: 2rem;
-    line-height: 1;
-}
-
-.cs-aside p {
-    color: var(--slate);
-}
-
-.cs-aside p:last-child {
-    margin-bottom: 0;
-}
-
-/* A screenshot with numbered pins and the notes they point to.
-   Each pin is placed with left/top percentages of the picture. */
-.cs-shot {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 30px;
-    align-items: start;
-    margin: 0;
-}
-
-.cs-shot.is-flipped {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-}
-
-.cs-shot.is-flipped .cs-shot-frame {
-    order: 2;
-}
-
-.cs-shot-frame {
-    position: relative;
-    border: 3px solid var(--dark);
-    background: #fff;
-    box-shadow: var(--shadow);
-    line-height: 0;
-}
-
-.cs-shot-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.cs-pin,
-.cs-pin-list li::before {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border: 2px solid var(--cream);
-    background: var(--accent);
-    box-shadow: 2px 2px 0 var(--dark);
-    color: var(--cream);
-    font-family: var(--serif);
-    font-size: 0.6rem;
-    font-weight: 400;
-    line-height: 1;
-}
-
-.cs-pin {
-    position: absolute;
-    transform: translate(-50%, -50%);
-}
-
-.cs-stamp {
-    position: absolute;
-    top: -16px;
-    right: -12px;
-    padding: 9px 11px;
-    border: 2px solid var(--cream);
-    background: var(--accent);
-    box-shadow: 3px 3px 0 var(--dark);
-    color: var(--cream);
-    font-family: var(--serif);
-    font-size: 0.6rem;
-    line-height: 1.4;
-    text-transform: uppercase;
-}
-
-.cs-shot.is-after .cs-stamp {
-    right: auto;
-    left: -12px;
-}
-
-.cs-shot.is-after .cs-stamp,
-.cs-shot.is-after .cs-pin,
-.cs-shot.is-after .cs-pin-list li::before {
-    background: var(--good);
-}
-
-.cs .cs-pin-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: pin;
-}
-
-.cs-pin-list li {
-    position: relative;
-    padding: 14px 16px 14px 60px;
-    border: 3px solid var(--accent);
-    background: var(--card);
-    font-weight: 700;
-    line-height: 1.4;
-    counter-increment: pin;
-}
-
-.cs-shot.is-after .cs-pin-list li {
-    border-color: var(--good);
-}
-
-.cs-pin-list li::before {
-    content: counter(pin);
-    position: absolute;
-    top: 12px;
-    left: 14px;
-}
-
-/* Result tiles: colour the figure, and give it a label */
-.cs-tile .cs-fig.is-good {
-    color: var(--good);
-}
-
-.cs-tile .cs-fig.is-bad {
-    color: var(--accent);
-}
-
-.cs-tile h3 {
-    margin-bottom: 6px;
-    font-size: 1.1rem;
-}
-
-/* A picture beside a numbered list */
-.cs-portrait {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 36px;
-    align-items: start;
-}
-
-.cs .cs-numbered {
-    margin: 0;
-    padding-left: 24px;
-}
-
-.cs-numbered li {
-    margin-bottom: 16px;
-    padding-left: 4px;
-}
-
-.cs-numbered li::marker {
-    font-weight: 700;
-}
-
-.cs-lead {
-    color: var(--accent);
-    font-weight: 700;
-}
-
-@media (max-width: 760px) {
-
-    .cs-example,
-    .cs-shot,
-    .cs-shot.is-flipped,
-    .cs-portrait {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-
-    .cs-example.is-flipped .cs-media,
-    .cs-shot.is-flipped .cs-shot-frame {
+    .cs .cs-aside.is-flipped .cs-emoji {
         order: 0;
     }
 
-    .cs-aside,
-    .cs-aside.is-flipped {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 22px;
-    }
-
-    .cs-aside.is-flipped .cs-emoji {
-        order: 0;
-    }
-
-    .cs-stamp,
-    .cs-shot.is-after .cs-stamp {
+    .cs .cs-stamp,
+    .cs .cs-shot.is-after .cs-stamp {
         right: auto;
         left: -6px;
     }
 
-    .cs-pin,
-    .cs-pin-list li::before {
+    .cs .cs-pin,
+    .cs .cs-pin-list li::before {
         width: 24px;
         height: 24px;
         font-size: 0.5rem;
     }
 
-    .cs-pin-list li {
+    .cs .cs-pin-list li {
         padding-left: 52px;
+    }
+
+    .cs .cs-compare-handle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+
+    .cs .cs-tiers li {
+        gap: var(--s-2);
+        padding: var(--s-2);
+    }
+
+    .cs .cs-badge {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .cs .cs-grid.cols-2,
+    .cs .cs-grid.cols-3,
+    .cs .cs-grid.cols-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs .cs-hero-art span {
+        animation: none;
+    }
+
+    .cs * {
+        transition: none !important;
     }
 }

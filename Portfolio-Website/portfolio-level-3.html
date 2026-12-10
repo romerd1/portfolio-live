@@ -5,234 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 3: Consensus Canyon Crossing - Dylan Romero</title>
+    <meta name="description"
+        content="250+ designers. Learning programming that meets them where they are.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Source+Sans+Pro:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Source+Sans+Pro:wght@400;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="/Portfolio-Website/style.css">
-    <style>
-        :root {
-            --jam-ink: #1c1008;
-            --jam-muted: #6b5230;
-            --jam-paper: #f6eecf;
-            --jam-dark: #2c1a08;
-            --jam-red: #c83018;
-            --jam-green: #2d7a1a;
-            --jam-border: #9d895e;
-            --jam-shadow: #89764f;
-        }
-
-        /* --- Pixel banner under the hero --- */
-        .jam-banner {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.7rem;
-            line-height: 1.9;
-            text-align: center;
-            color: var(--jam-paper);
-            background: var(--jam-dark);
-            border: 4px solid var(--jam-ink);
-            box-shadow: 6px 6px 0 var(--jam-shadow);
-            padding: 16px 14px;
-            margin: 0 auto 34px auto;
-            max-width: 640px;
-        }
-
-        .jam-banner .jam-banner-sub {
-            display: block;
-            margin-top: 10px;
-            font-size: 0.52rem;
-            color: #d8c79a;
-        }
-
-        /* --- Jam goals: four pixel cards --- */
-        .goal-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin: 0 0 1.8em 0;
-        }
-
-        .goal-card {
-            background: var(--jam-paper);
-            border: 3px solid var(--jam-ink);
-            box-shadow: 4px 4px 0 var(--jam-shadow);
-            padding: 14px 16px;
-        }
-
-        .goal-card h3 {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.58rem;
-            line-height: 1.7;
-            color: var(--jam-red);
-            margin: 0 0 8px 0;
-        }
-
-        .goal-card p {
-            font-size: 0.98rem;
-            line-height: 1.5;
-            margin: 0;
-            color: var(--jam-ink);
-        }
-
-        /* --- Three fluency levels, as game tiers --- */
-        .tier-list {
-            list-style: none;
-            padding: 0;
-            margin: 0 0 1.8em 0;
-        }
-
-        .tier-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            background: var(--jam-paper);
-            border: 3px solid var(--jam-ink);
-            box-shadow: 4px 4px 0 var(--jam-shadow);
-            padding: 14px 16px;
-            margin-bottom: 14px;
-        }
-
-        .tier-badge {
-            flex: 0 0 auto;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.62rem;
-            line-height: 1;
-            color: var(--jam-paper);
-            background: var(--jam-green);
-            border: 3px solid var(--jam-ink);
-            padding: 10px 9px;
-            min-width: 46px;
-            text-align: center;
-        }
-
-        .tier-list li:nth-child(2) .tier-badge {
-            background: #b8860b;
-        }
-
-        .tier-list li:nth-child(3) .tier-badge {
-            background: var(--jam-red);
-        }
-
-        .tier-body strong {
-            display: block;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.58rem;
-            line-height: 1.7;
-            color: var(--jam-ink);
-            margin-bottom: 7px;
-        }
-
-        .tier-body span {
-            font-size: 0.98rem;
-            line-height: 1.5;
-            color: var(--jam-ink);
-        }
-
-        /* --- "Why these are different" callout --- */
-        .jam-callout {
-            background: var(--jam-dark);
-            border: 4px solid var(--jam-ink);
-            box-shadow: 6px 6px 0 var(--jam-shadow);
-            padding: 20px 22px;
-            margin: 0 0 1.8em 0;
-            color: var(--jam-paper);
-        }
-
-        .jam-callout h3 {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.66rem;
-            line-height: 1.8;
-            color: #ffd479;
-            margin: 0 0 14px 0;
-        }
-
-        .jam-callout ul {
-            margin: 0;
-            padding-left: 20px;
-            font-size: 1rem;
-        }
-
-        .jam-callout li {
-            margin-bottom: 0.7em;
-            line-height: 1.55;
-        }
-
-        .jam-callout li:last-child {
-            margin-bottom: 0;
-        }
-
-        /* --- The three strands of the learning programming --- */
-        .strand-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin: 0 0 1.8em 0;
-        }
-
-        .strand-card {
-            background: var(--jam-dark);
-            border: 4px solid var(--jam-ink);
-            box-shadow: 5px 5px 0 var(--jam-shadow);
-            padding: 16px 16px 18px 16px;
-            color: var(--jam-paper);
-        }
-
-        .strand-num {
-            display: inline-block;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.6rem;
-            line-height: 1;
-            color: var(--jam-dark);
-            background: #ffd479;
-            border: 3px solid var(--jam-ink);
-            padding: 7px 8px;
-            margin-bottom: 11px;
-        }
-
-        .strand-card h3 {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.6rem;
-            line-height: 1.7;
-            color: #ffd479;
-            margin: 0 0 9px 0;
-        }
-
-        .strand-card p {
-            font-size: 0.95rem;
-            line-height: 1.55;
-            margin: 0;
-            color: var(--jam-paper);
-        }
-
-        .jam-subhead {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.72rem;
-            line-height: 1.8;
-            color: var(--jam-red);
-            margin: 2.2em 0 1em 0;
-        }
-
-        @media (max-width: 760px) {
-            .goal-grid,
-            .strand-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .jam-banner {
-                font-size: 0.56rem;
-            }
-
-            .tier-list li {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="/Portfolio-Website/case-study.css">
     <script src="/Portfolio-Website/skin.js"></script>
 </head>
 
-<body>
+<!--
+    HOW TO EDIT THIS PAGE
+    This is a plain page: change the words right here in the HTML.
+    - Every block is a shared building block from /Portfolio-Website/case-study.css. Nothing is styled
+      in this file, and nothing should be: see /DESIGN-RULES.md.
+    - Pictures are files in /Portfolio-Website/thumbs/.
+-->
+
+<body class="cs-page">
 
     <header>
         <div class="container header-container">
@@ -247,29 +40,39 @@
         </div>
     </header>
 
-    <main>
-        <section>
-            <div class="container">
-                <div class="section-body-padded">
-                    <img src="/Portfolio-Website/microsoft-community-8bit.png"
-                        alt="8-bit microsoft logo with connected profile headshots" class="hero-image">
+    <main class="cs" id="case-study-community">
+        <div class="cs-shell">
+            <article class="cs-case">
 
-                    <p class="jam-banner">
-                        Content Design Community
-                        <span class="jam-banner-sub">250+ designers. Learning programming that meets them
-                            where they are.</span>
-                    </p>
+                <!-- HERO -->
+                <div class="cs-hero">
+                    <div class="cs-wrap cs-hero-grid">
+                        <div>
+                            <h2 class="cs-title">Content Design Community</h2>
+                            <p>250+ designers. Learning programming that meets them where they are.</p>
+                        </div>
+                        <img class="cs-hero-pic" src="/Portfolio-Website/thumbs/microsoft-community.jpg"
+                            alt="8-bit microsoft logo with connected profile headshots" width="960" height="541">
+                    </div>
+                </div>
 
-                    <div class="text-content">
-                        <h2>Community Overview</h2>
+                <!-- OVERVIEW -->
+                <section aria-labelledby="cs-overview">
+                    <div class="cs-wrap">
+                        <h2 id="cs-overview">Community Overview</h2>
                         <p>I co-lead Microsoft's 250+ member Content Design Community. A group that size doesn't
                             hold together on good intentions and a distribution list &mdash; it holds together on
                             programming people actually want to show up for.</p>
                         <p>That's the part I own. Our learning programming is how 250+ designers keep learning
                             together while the ground keeps moving underneath all of us, and it's built from three
                             pieces that do different jobs.</p>
+                    </div>
+                </section>
 
-                        <h2>The Alignment Challenge</h2>
+                <!-- CHALLENGE -->
+                <section aria-labelledby="cs-challenge">
+                    <div class="cs-wrap">
+                        <h2 id="cs-challenge">The Alignment Challenge</h2>
                         <p>Microsoft content designers support everything from Office to AI. That's a lot of ground
                             to cover, and AI is not exactly holding still while we cover it. Keeping up means
                             constantly learning, rethinking strategy, and applying new skills in real time.</p>
@@ -281,87 +84,92 @@
                             <em>"okay, I get it"</em> and <em>"I can actually do this, on my project, this
                                 week."</em> That's a much shorter sentence and a much harder problem, and no amount
                             of slides was going to close it.</p>
+                    </div>
+                </section>
 
-                        <h2>How I Built the Network</h2>
+                <!-- THREE STRANDS -->
+                <section aria-labelledby="cs-network">
+                    <div class="cs-wrap">
+                        <h2 id="cs-network">How I Built the Network</h2>
                         <p>Three strands, each aimed at a different failure mode:</p>
-
-                        <div class="strand-grid">
-                            <div class="strand-card">
-                                <span class="strand-num">01</span>
+                        <div class="cs-grid cols-3 cs-gap-top">
+                            <div class="cs-card is-top-accent">
+                                <div class="cs-num">01</div>
                                 <h3>Learning Jams</h3>
                                 <p>Hands-on working sessions where people bring real projects. This is where
                                     "I understand" turns into "I shipped it."</p>
                             </div>
-                            <div class="strand-card">
-                                <span class="strand-num">02</span>
+                            <div class="cs-card is-top-accent">
+                                <div class="cs-num">02</div>
                                 <h3>Demos &amp; works in progress</h3>
                                 <p>A standing forum to show what you're building before it's finished &mdash; so the
                                     six people solving your problem find each other early.</p>
                             </div>
-                            <div class="strand-card">
-                                <span class="strand-num">03</span>
+                            <div class="cs-card is-top-accent">
+                                <div class="cs-num">03</div>
                                 <h3>Speakers, in and out</h3>
                                 <p>Programming that brings in voices from inside Microsoft and well outside it, so
                                     the community isn't only talking to itself.</p>
                             </div>
                         </div>
+                    </div>
+                </section>
 
-                        <h3 class="jam-subhead">Inside the Content Engineering Learning Jams</h3>
+                <!-- THE JAMS -->
+                <section aria-labelledby="cs-jams">
+                    <div class="cs-wrap">
+                        <h3 class="cs-subhead" id="cs-jams">Inside the Content Engineering Learning Jams</h3>
                         <p>The Jams are the flagship, and the most structured of the three. As our org started
                             treating content engineering as a real part of the practice, the way we learned together
                             had to change too. Four goals, and every session gets measured against them:</p>
-
-                        <div class="goal-grid">
-                            <div class="goal-card">
+                        <div class="cs-grid cols-4 cs-gap-top cs-gap-bottom">
+                            <div class="cs-card">
                                 <h3>Shared practice</h3>
                                 <p>One content engineering practice across the org, not a dozen local dialects.</p>
                             </div>
-                            <div class="goal-card">
+                            <div class="cs-card">
                                 <h3>Reliable cadence</h3>
                                 <p>Learning you can count on showing up, not a one-off that never repeats.</p>
                             </div>
-                            <div class="goal-card">
+                            <div class="cs-card">
                                 <h3>On-demand help</h3>
                                 <p>Resources and support that are there when you hit the wall, not a quarter later.</p>
                             </div>
-                            <div class="goal-card">
+                            <div class="cs-card">
                                 <h3>Reusable patterns</h3>
                                 <p>Standardized patterns anyone can pick up and run with.</p>
                             </div>
                         </div>
-
                         <p>The whole point is to give content designers the skills, fluency, and resources to shape
                             AI products with confidence. Since nobody starts in the same place, the Jams run at three
                             fluency levels and meet designers where they already are:</p>
-
-                        <ul class="tier-list">
+                        <ul class="cs-tiers">
                             <li>
-                                <span class="tier-badge">LVL<br>1</span>
-                                <span class="tier-body">
+                                <span class="cs-badge">LVL<br>1</span>
+                                <span>
                                     <strong>Start here</strong>
                                     <span>For anyone who wants in. You don't need to be an expert to
                                         participate, because the structure does that work for you.</span>
                                 </span>
                             </li>
                             <li>
-                                <span class="tier-badge">LVL<br>2</span>
-                                <span class="tier-body">
+                                <span class="cs-badge">LVL<br>2</span>
+                                <span>
                                     <strong>Keep up as the discipline moves</strong>
                                     <span>Support and equip designers with the latest skills as content
                                         engineering keeps evolving underneath everyone.</span>
                                 </span>
                             </li>
                             <li>
-                                <span class="tier-badge">LVL<br>3</span>
-                                <span class="tier-body">
+                                <span class="cs-badge">LVL<br>3</span>
+                                <span>
                                     <strong>Lead the thinking</strong>
                                     <span>Advanced designers stop being attendees and start being thought
                                         leaders, sharing their own ideas, concepts, and approaches.</span>
                                 </span>
                             </li>
                         </ul>
-
-                        <div class="jam-callout">
+                        <div class="cs-panel">
                             <h3>Why a Jam isn't just another learning series</h3>
                             <ul>
                                 <li>It goes after the gap between "I understand" and "I can actually do this on my
@@ -372,16 +180,22 @@
                                     of it.</li>
                             </ul>
                         </div>
+                    </div>
+                </section>
 
-                        <h2>Community Signals</h2>
+                <!-- SIGNALS -->
+                <section aria-labelledby="cs-signals">
+                    <div class="cs-wrap">
+                        <h2 id="cs-signals">Community Signals</h2>
                         <p>The programming is designed so the evidence shows up in people's actual work rather than
                             in a post-session survey: patterns getting reused across orgs, designers shipping AI work
                             they'd have punted on a quarter earlier, work-in-progress demos turning into
                             collaborations, and the advanced folks turning into the ones running sessions.</p>
                     </div>
-                </div>
-            </div>
-        </section>
+                </section>
+
+            </article>
+        </div>
     </main>
 
     <footer>
@@ -390,10 +204,7 @@
         </div>
     </footer>
 
-    <script>
-        // --- Footer Year ---
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+    <script src="/Portfolio-Website/case-study.js"></script>
 
 </body>
 

@@ -28,7 +28,7 @@
     <script src="/Portfolio-Website/skin.js"></script>
 </head>
 
-<body>
+<body class="cs-page">
 
     <header>
         <div class="container header-container">
@@ -49,12 +49,18 @@
 
                 <!-- HERO -->
                 <div class="cs-hero">
-                    <div class="cs-wrap">
-                        <p class="cs-eyebrow">Content design case study</p>
-                        <h2 class="cs-title">Making AI spend legible</h2>
-                        <p>Content design for an enterprise AI cost, usage and access app, so business leaders could trust what every number meant.</p>
-                        <p class="cs-meta">Principal Content Designer · 2026 · About 8 weeks</p>
-                        <div class="cs-hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="cs-wrap cs-hero-grid">
+                        <div>
+                            <p class="cs-eyebrow">Content design case study</p>
+                            <h2 class="cs-title">Making AI spend legible</h2>
+                            <p>Content design for an enterprise AI cost, usage and access app, so business leaders could trust what every number meant.</p>
+                            <p class="cs-meta">Principal Content Designer · 2026 · About 8 weeks</p>
+                            <div class="cs-hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    
+                        </div>
+                        <img class="cs-hero-pic" src="/Portfolio-Website/ai-spend-8bit.png"
+                            alt="8-bit dashboard of AI spend with a magnifying glass over one bar, a coin and a cost label"
+                            width="1408" height="792">
                     </div>
                 </div>
 
@@ -80,9 +86,9 @@
                         <p class="cs-eyebrow">The problem</p>
                         <h2 id="cs-problem">Accurate numbers, ambiguous words</h2>
                         <div class="cs-grid cols-3 cs-gap-top">
-                            <article class="cs-card cs-problem-card"><div class="cs-num">01</div><h3>Billing ≠ attribution</h3><p>Cost labels implied each person generated a charge, even when billing happened at the resource level.</p></article>
-                            <article class="cs-card cs-problem-card"><div class="cs-num">02</div><h3>Mixed units</h3><p>One "activity" column meant an action, a session or a chat request, depending on the service.</p></article>
-                            <article class="cs-card cs-problem-card"><div class="cs-num">03</div><h3>Mixed terminology</h3><p>Mid-migration screens mixed legacy names with new ones, so admins couldn't tell what controlled what.</p></article>
+                            <article class="cs-card is-top-accent"><div class="cs-num">01</div><h3>Billing ≠ attribution</h3><p>Cost labels implied each person generated a charge, even when billing happened at the resource level.</p></article>
+                            <article class="cs-card is-top-accent"><div class="cs-num">02</div><h3>Mixed units</h3><p>One "activity" column meant an action, a session or a chat request, depending on the service.</p></article>
+                            <article class="cs-card is-top-accent"><div class="cs-num">03</div><h3>Mixed terminology</h3><p>Mid-migration screens mixed legacy names with new ones, so admins couldn't tell what controlled what.</p></article>
                         </div>
                         <p class="cs-callout">For a buyer deciding on AI budget, an ambiguous label isn't a style problem. <strong>It's a trust problem.</strong></p>
                     </div>
@@ -222,7 +228,7 @@
                             <div class="cs-card cs-tile"><div class="cs-fig">Merged</div><p>string edits landed via pull request in the product repo</p></div>
                         </div>
                         <!-- PLACEHOLDER: add launch metrics here when available (adoption, support contacts, comprehension results). Do not invent numbers. -->
-                        <div class="cs-measure">
+                        <div class="cs-panel">
                             <p class="cs-eyebrow">What I'd measure next</p>
                             <p>Comprehension of metric names with real buyers · billing-related support contacts · time for admins to set up their first access policy</p>
                         </div>
@@ -251,10 +257,7 @@
         </div>
     </footer>
 
-    <script>
-        // --- Footer Year ---
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+    <script src="/Portfolio-Website/case-study.js"></script>
 
     <script>
         (function () {
