@@ -48,7 +48,7 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
     // I'm assuming your 'portfolio-website' folder is next to your 'Portfolio-Game' folder.
     const portfolioBaseUrl = '/Portfolio-Website/';
     const urls = {
-        portfolioHome: `${portfolioBaseUrl}portfolio-site.html`, // The main portfolio homepage
+        portfolioHome: '/', // The main portfolio homepage (the card-based site)
         portfolioLevel1: `${portfolioBaseUrl}portfolio-level-1.html?view=8bit`, // Direct link to the case study page for Level 1
         portfolioLevel2: `${portfolioBaseUrl}portfolio-level-2.html?view=8bit`, // Direct link to the case study page for Level 2
         portfolioLevel3: `${portfolioBaseUrl}portfolio-level-3.html?view=8bit`, // Direct link to the case study page for Level 3
@@ -355,7 +355,7 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
         },
         'Fun facts': {
             layout: 'block',
-            html: (title) => `<div class="text-content"><h2>${title}</h2><p>Donkey Kong is often credited as the first platformer, but the lesser-known game called Space Panic is the real OG (released about a year earlier in 1980). In that game you could climb ladders, but you couldn't jump. 40+ years later, Dylan Romero's portfolio finally added the ability to jump. You're welcome.</p></div>`
+            html: (title) => `<div class="text-content"><h2>${title}</h2><p>Donkey Kong is often credited as the first platformer, but the lesser-known game called Space Panic is the real OG (released about a year earlier in 1980). In that game you could climb ladders, but you couldn't jump. 40+ years later, Dylan Romero's portfolio finally added the ability to jump. You're welcome.</p><p>This isn't my first game. Before Microsoft, I designed games for Big Fish Games, including Caribbean Hideaway.</p><p>I was once the marketing director of a sandal company. Revenue grew 400% in two years, and I still ended up writing notifications for a living.</p><p>Those notifications add up: guidelines I wrote at Microsoft cover more than 100 billion impressions a month. If one has ever interrupted you, I'm sorry. Mostly.</p><p>Jump through the top of the screen for an easter egg.</p></div>`
         },
         'Boring website version': {
             layout: 'block',
@@ -482,6 +482,165 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
         }
     }
 
+    // --- Sky easter egg ---
+    // Jump from one of the two highest platforms and you leave the top of the screen. For one
+    // second the game shows the sky, where a biplane tows a "Hire me!" banner. Then you fall
+    // back onto the platform you jumped from.
+    const skyDuration = 1000;   // how long the sky is shown, in milliseconds
+    const skyPeakY = 250;       // how high the player rises in the sky view
+    const skyPlatformIndexes = platforms
+        .map((p, i) => ({ y: p.y, i: i, solid: p.color !== 'transparent' }))
+        .filter(p => p.solid)
+        .sort((a, b) => a.y - b.y)
+        .slice(0, 2)
+        .map(p => p.i);
+    const sky = { active: false, returning: false, startTime: 0, platformIndex: -1 };
+    let groundPlatformIndex = 0;   // the platform the player last stood on
+    let jumpPlatformIndex = -1;    // the platform the current jump started from
+
+    const skyBands = ['#2f7fd6', '#3f93e4', '#58a8ee', '#7dbff5', '#a8d8fb'];
+    const skyClouds = [
+        { x: 90, y: 60, size: 8, drift: 60 },
+        { x: 560, y: 300, size: 10, drift: 110 },
+        { x: 300, y: 430, size: 7, drift: 80 },
+        { x: 700, y: 520, size: 9, drift: 140 }
+    ];
+    const cloudShape = [
+        '....WWWW......',
+        '..WWWWWWWW.WW.',
+        '.WWWWWWWWWWWWW',
+        'WWWWWWWWWWWWWW',
+        '.SSSSSSSSSSSS.'
+    ];
+    const cloudColors = { W: '#ffffff', S: '#cfe6fa' };
+
+    // The biplane, one character per block, nose pointing right.
+    const planeShape = [
+        '......YYYYYYYYYYYYYY....',
+        '......OOOOOOOOOOOOOO....',
+        '.........K......K.......',
+        'R........K..HH..K.......',
+        'RR.......K.BSS..K.......',
+        'RRR...RRRRRRRRRRRRRRR...',
+        'RRRRRRRRRRRRRRRRRRRRRK..',
+        '.RRRRRRRWWWWRRRRRRRRRK..',
+        '...DDDDDDDDDDDDDDDDDD...',
+        '......YYYYYYYYYYYYYY....',
+        '......OOOOOOOOOOOOOO....',
+        '..........K....K........',
+        '.........KK...KK........'
+    ];
+    const planeColors = {
+        R: '#c83018', D: '#8a1f0e', Y: '#ffd479', O: '#d9a441', K: '#1c1008',
+        W: '#fff8e4', B: '#7dbff5', S: '#f2b98a', H: '#5a3a1a'
+    };
+    const planeBlock = 5;
+    const planeWidth = planeShape[0].length * planeBlock;
+    const bannerWidth = 250;
+    const bannerHeight = 60;
+    const ropeLength = 46;
+    let bannerCanvas = null;
+
+    function drawBlocks(shape, colors, x, y, block) {
+        shape.forEach((row, r) => {
+            for (let c = 0; c < row.length; c++) {
+                const color = colors[row[c]];
+                if (color) {
+                    ctx.fillStyle = color;
+                    ctx.fillRect(Math.round(x + c * block), Math.round(y + r * block), block, block);
+                }
+            }
+        });
+    }
+
+    // The banner is painted once, then drawn in strips so it can ripple.
+    function getBanner() {
+        if (bannerCanvas) return bannerCanvas;
+        bannerCanvas = document.createElement('canvas');
+        bannerCanvas.width = bannerWidth;
+        bannerCanvas.height = bannerHeight;
+        const b = bannerCanvas.getContext('2d');
+        b.fillStyle = '#1c1008';
+        b.fillRect(0, 0, bannerWidth, bannerHeight);
+        b.fillStyle = '#fff8e4';
+        b.fillRect(4, 4, bannerWidth - 8, bannerHeight - 8);
+        b.fillStyle = '#c83018';
+        b.font = '22px "Press Start 2P"';
+        b.textAlign = 'center';
+        b.textBaseline = 'middle';
+        b.fillText('Hire me!', bannerWidth / 2, bannerHeight / 2 + 2);
+        return bannerCanvas;
+    }
+
+    function enterSky() {
+        sky.active = true;
+        sky.returning = false;
+        sky.startTime = performance.now();
+        sky.platformIndex = jumpPlatformIndex;
+        coffeeCups.forEach(cup => { cup.isPlayerNearby = false; });
+    }
+
+    function leaveSky() {
+        const p = platforms[sky.platformIndex];
+        sky.active = false;
+        sky.returning = true;   // no steering until you land, so you come down on the same platform
+        jumpPlatformIndex = -1;
+        player.x = Math.max(p.x - 20, Math.min(player.x, p.x + p.width - player.width + 20));
+        player.y = -player.height;
+        player.vx = 0;
+        player.vy = 0;
+        player.isGrounded = false;
+    }
+
+    function updateSky() {
+        const t = (performance.now() - sky.startTime) / skyDuration;
+        if (t >= 1) {
+            leaveSky();
+            return;
+        }
+        // Rise in from the bottom edge, hang, and drop back out.
+        player.y = canvas.height - (canvas.height - skyPeakY) * 4 * t * (1 - t);
+    }
+
+    function drawSky() {
+        const now = performance.now();
+        const t = Math.min(1, (now - sky.startTime) / skyDuration);
+        const bandHeight = Math.ceil(canvas.height / skyBands.length);
+        skyBands.forEach((color, i) => {
+            ctx.fillStyle = color;
+            ctx.fillRect(0, i * bandHeight, canvas.width, bandHeight);
+        });
+        skyClouds.forEach(cloud => {
+            drawBlocks(cloudShape, cloudColors, cloud.x - cloud.drift * t, cloud.y, cloud.size);
+        });
+
+        // Banner, rope and plane travel left to right as one piece.
+        const left = 30 + (canvas.width - 60 - bannerWidth - ropeLength - planeWidth) * t;
+        const planeX = left + bannerWidth + ropeLength;
+        const planeY = 90 + Math.round(Math.sin(now / 160) * 4);
+        const bannerY = planeY + 6;
+        const banner = getBanner();
+        const strip = 10;
+        for (let x = 0; x < bannerWidth; x += strip) {
+            const ripple = Math.round(Math.sin(now / 90 + x / 28) * 3);
+            ctx.drawImage(banner, x, 0, strip, bannerHeight, Math.round(left + x), bannerY + ripple, strip, bannerHeight);
+        }
+        ctx.strokeStyle = '#1c1008';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(left + bannerWidth, bannerY + bannerHeight / 2);
+        ctx.lineTo(planeX + planeBlock, planeY + planeBlock * 6);
+        ctx.stroke();
+        drawBlocks(planeShape, planeColors, planeX, planeY, planeBlock);
+        // Spinning propeller
+        ctx.fillStyle = '#1c1008';
+        if (Math.floor(now / 45) % 2) {
+            ctx.fillRect(planeX + planeWidth - planeBlock * 2, planeY + planeBlock * 2, planeBlock, planeBlock * 9);
+        } else {
+            ctx.fillRect(planeX + planeWidth - planeBlock * 2, planeY + planeBlock * 5, planeBlock, planeBlock * 3);
+        }
+    }
+
     // --- UI Interactions ---
     function updatePowerBarDisplay() {
         if (!powerBarLabel || !powerBarFill) return;
@@ -500,13 +659,18 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
 
     // --- Core Game Loop ---
     function update() {
+        if (sky.active) {
+            updateSky();
+            return;
+        }
+
         player.vx = 0;
 
-        if (keys.left) {
+        if (keys.left && !sky.returning) {
             player.vx = -moveSpeed;
             player.facingRight = false;
         }
-        if (keys.right) {
+        if (keys.right && !sky.returning) {
             player.vx = moveSpeed;
             player.facingRight = true;
         }
@@ -514,6 +678,7 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
             player.vy = -jumpStrength;
             player.isJumping = true;
             player.isGrounded = false;
+            jumpPlatformIndex = groundPlatformIndex;
         }
 
         player.x += player.vx;
@@ -521,13 +686,21 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
         player.y += player.vy;
         player.isGrounded = false;
 
-        platforms.forEach(p => {
+        // Through the top of the screen from one of the two highest platforms: show the sky.
+        if (player.vy < 0 && player.y + player.height < 0 && skyPlatformIndexes.includes(jumpPlatformIndex)) {
+            enterSky();
+            return;
+        }
+
+        platforms.forEach((p, platformIndex) => {
             if (rectCollision(player, p)) {
                 if (player.vy >= 0 && (player.y + player.height - player.vy) <= p.y) {
                     player.y = p.y - player.height;
                     player.vy = 0;
                     player.isGrounded = true;
                     player.isJumping = false;
+                    groundPlatformIndex = platformIndex;
+                    sky.returning = false;
                 } else if (player.vy < 0 && (player.y - player.vy) >= (p.y + p.height)) {
                     player.y = p.y + p.height;
                     player.vy = 0;
@@ -579,6 +752,11 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
 
     function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (sky.active) {
+            drawSky();
+            player.draw();
+            return;
+        }
         drawPlatforms();
         drawCoffeeCups();
         player.draw();

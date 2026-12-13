@@ -1,11 +1,25 @@
 /* Shared behaviour for case study pages. Loaded at the end of <body>.
    1. Footer year
    2. Before/after slider (.cs-compare)
-   3. Arrows on annotated screenshots (.cs-shot) */
+   3. Arrows on annotated screenshots (.cs-shot)
+   4. Portrait switch (.cs-portrait): photo or 8-bit drawing */
 (function () {
     // 1. Footer year
     var year = document.getElementById('current-year');
     if (year) year.textContent = new Date().getFullYear();
+
+    // 4. Portrait switch: the small button on the homepage portrait swaps the photo for the
+    //    8-bit drawing and back. The button stays hidden when this script does not run.
+    document.querySelectorAll('.cs-portrait').forEach(function (portrait) {
+        var button = portrait.querySelector('.cs-portrait-switch');
+        if (!button) return;
+        button.hidden = false;
+        button.addEventListener('click', function () {
+            var pixel = portrait.classList.toggle('is-8bit');
+            button.setAttribute('aria-pressed', pixel ? 'true' : 'false');
+            button.textContent = pixel ? 'Real me' : '8-bit me';
+        });
+    });
 
     // 2. Before/after slider: the range input sets how much of the "after" picture shows.
     document.querySelectorAll('.cs-compare').forEach(function (box) {

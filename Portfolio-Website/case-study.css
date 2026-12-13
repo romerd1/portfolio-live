@@ -72,6 +72,7 @@
     --text: 1.1rem;
     --text-l: 1.25rem;       /* ledes */
     --text-xl: 1.6rem;       /* statements and pull-out lines */
+    --text-xxl: clamp(1.6rem, 2.9vw, 2.05rem);   /* the one-sentence introduction on the homepage */
     --text-s: 0.95rem;       /* notes and captions */
     --label: 0.6rem;         /* pixel labels, always uppercase */
 }
@@ -531,6 +532,143 @@
 .cs .cs-more {
     margin: var(--s-3) 0 0;
     font-weight: 700;
+}
+
+/* Introduction: who this is in one screen. Words and links on the left, a portrait on the
+   right, a dark band of facts underneath. Used once, at the top of the homepage. */
+.cs .cs-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: var(--s-5);
+    align-items: center;
+}
+
+.cs h2.cs-intro-label {
+    display: inline-block;
+    margin: 0 0 var(--s-3);
+    padding: 8px 10px;
+    background: var(--red);
+    color: var(--on-dark);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.cs .cs-statement.is-large {
+    font-size: var(--text-xxl);
+    line-height: 1.2;
+}
+
+.cs .cs-intro .cs-lede {
+    margin: var(--s-3) 0 0;
+}
+
+.cs .cs-intro .cs-actions {
+    margin-top: var(--s-3);
+}
+
+.cs .cs-portrait {
+    margin: 0;
+    border: var(--frame) solid var(--dark);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.cs .cs-portrait-frame {
+    position: relative;
+}
+
+.cs .cs-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Two pictures share the frame: the photo, and an 8-bit drawing the small button swaps in. */
+.cs .cs-portrait .cs-portrait-pixel,
+.cs .cs-portrait.is-8bit .cs-portrait-photo {
+    display: none;
+}
+
+.cs .cs-portrait.is-8bit .cs-portrait-pixel {
+    display: block;
+}
+
+.cs .cs-portrait-switch {
+    position: absolute;
+    right: var(--s-1);
+    bottom: var(--s-1);
+    padding: 7px 8px;
+    border: var(--edge) solid var(--dark);
+    border-radius: 0;
+    background: var(--gold);
+    box-shadow: 3px 3px 0 var(--dark);
+    color: var(--ink);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    line-height: 1.4;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.cs .cs-portrait-switch:hover,
+.cs .cs-portrait-switch:focus-visible {
+    background: var(--card);
+}
+
+.cs .cs-portrait-switch[hidden] {
+    display: none;
+}
+
+.cs .cs-portrait figcaption {
+    padding: 10px 12px;
+    border-top: var(--edge) solid var(--dark);
+    color: var(--ink-soft);
+    font-family: var(--pixel);
+    font-size: var(--label);
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.cs .cs-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: var(--s-5) 0 0;
+    padding: 0;
+    border: var(--frame) solid var(--dark);
+    background: var(--dark);
+    box-shadow: var(--shadow);
+    list-style: none;
+}
+
+.cs .cs-facts li {
+    padding: var(--s-3);
+    border-left: var(--edge) dotted var(--shade);
+}
+
+.cs .cs-facts li:first-child {
+    border-left: 0;
+}
+
+.cs .cs-facts .cs-fig {
+    margin-bottom: var(--s-1);
+    color: var(--gold);
+    font-family: var(--head-font);
+    font-size: var(--fig-size);
+    font-weight: var(--head-weight);
+    line-height: var(--fig-line);
+}
+
+.cs .cs-facts p {
+    margin: 0;
+    color: var(--on-dark-soft);
+    font-size: 1rem;
+    line-height: 1.45;
 }
 
 /* A made-up number standing in for a real one. check-site.py fails while any remain. */
@@ -1718,6 +1856,49 @@
     .cs .cs-badge {
         width: 52px;
         height: 52px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .cs .cs-intro {
+        grid-template-columns: 1fr;
+        gap: var(--s-3);
+    }
+
+    .cs .cs-portrait {
+        order: -1;
+        max-width: 150px;
+    }
+
+    /* Too small for a button on the picture: it becomes a bar underneath. */
+    .cs .cs-portrait-switch {
+        position: static;
+        display: block;
+        width: 100%;
+        border-width: var(--edge) 0 0;
+        box-shadow: none;
+    }
+
+    .cs .cs-portrait figcaption {
+        display: none;
+    }
+
+    .cs .cs-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: var(--s-4);
+    }
+
+    .cs .cs-facts li {
+        padding: var(--s-2);
+    }
+
+    .cs .cs-facts li:nth-child(odd) {
+        border-left: 0;
+    }
+
+    .cs .cs-facts li:nth-child(n + 3) {
+        border-top: var(--edge) dotted var(--shade);
     }
 }
 
