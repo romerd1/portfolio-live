@@ -8,8 +8,10 @@
     document.documentElement.classList.remove('clean');
     document.write('<meta name="robots" content="noindex">');
 
-    // "Back to Portfolio" returns to the 8-bit homepage.
+    // The browser tab shows the game title, and "Back to Portfolio" returns to the 8-bit homepage.
     document.addEventListener('DOMContentLoaded', function () {
+        var gameTitle = document.querySelector('.title-game');
+        if (gameTitle) document.title = gameTitle.textContent.trim() + ' - Dylan Romero';
         document.querySelectorAll('a[href="/"]').forEach(function (link) {
             link.setAttribute('href', '/8bit');
         });

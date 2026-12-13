@@ -15,7 +15,8 @@ CASE_PAGES = ["portfolio-level-1.html", "portfolio-level-2.html", "portfolio-lev
               "portfolio-level-4.html"]
 SYSTEM_PAGES = CASE_PAGES + ["portfolio-home.html"]          # pages built on the design system
 ALL_PAGES = SYSTEM_PAGES + ["portfolio-site.html"]
-ROUTES = {"/", "/game", "/8bit"}                              # addresses set up in netlify.toml
+ROUTES = {"/", "/game", "/8bit"}
+SITE_URL = "https://dylanromero.com"                              # addresses set up in netlify.toml
 PIXEL_LABELS = {"cs-eyebrow", "cs-stamp", "cs-when", "cs-badge", "cs-num", "nav-btn", "cs-btn"}
 LABEL_MAX = 32      # characters in a pixel label
 HEADING_MAX = 90    # characters in a heading (headings are pixel type in the 8-bit view)
@@ -136,6 +137,21 @@ def check_system_page(name, page, source):
         fail(name, "missing <title>")
     if not any(t == "meta" and a.get("name") == "description" and a.get("content") for t, a in tags):
         fail(name, "missing meta description")
+    if not any(t == "link" and a.get("rel") == "icon" for t, a in tags):
+        fail(name, "missing site icon (favicon)")
+    og = {a.get("property"): a.get("content", "") for t, a in tags if t == "meta" and a.get("property")}
+    for key in ("og:title", "og:description", "og:url", "og:image"):
+        if not og.get(key):
+            fail(name, "missing share-preview tag %s" % key)
+    image = og.get("og:image", "")
+    if image:
+        if not image.startswith(SITE_URL + "/"):
+            fail(name, "og:image must be a full %s address" % SITE_URL)
+        elif not exists_exact(image[len(SITE_URL):]):
+            fail(name, "share-preview picture not found: %s" % image)
+    held = len(re.findall(r'class="[^"]*\bis-placeholder\b', source))
+    if held:
+        fail(name, "%d placeholder number(s) still on the page: replace with real figures (rule 17)" % held)
     for tag, attrs in tags:
         if tag == "section":
             label = attrs.get("aria-labelledby")

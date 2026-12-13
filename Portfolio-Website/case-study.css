@@ -505,6 +505,55 @@
     outline-offset: 4px;
 }
 
+/* A row of links that look like buttons */
+.cs .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+}
+
+.cs a.cs-btn {
+    display: inline-block;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.cs a.cs-btn.is-primary {
+    background: var(--red);
+    color: var(--on-dark);
+}
+
+.cs a.cs-btn.is-primary:hover {
+    background: var(--dark);
+}
+
+.cs .cs-more {
+    margin: var(--s-3) 0 0;
+    font-weight: 700;
+}
+
+/* A made-up number standing in for a real one. check-site.py fails while any remain. */
+.cs .is-placeholder {
+    position: relative;
+    outline: var(--edge) dashed var(--red);
+    outline-offset: 3px;
+}
+
+.cs .is-placeholder::after {
+    content: "Placeholder";
+    position: absolute;
+    top: -12px;
+    right: -6px;
+    padding: 5px 7px;
+    background: var(--red);
+    color: var(--on-dark);
+    font-family: var(--pixel);
+    font-size: 0.5rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
 /* Hero: the dark panel that opens every case study */
 .cs .cs-hero {
     padding: var(--s-6) 0 var(--s-5);

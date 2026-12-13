@@ -81,7 +81,9 @@ It only reads files. Rules it checks automatically are marked ✔.
 
 16. **Copy is not rewritten to fit a layout.** Change the block, not the sentence.
 17. **Numbers are never invented.** A results tile only appears when there is a real
-    figure to put in it.
+    figure to put in it. A stand-in number must carry the class `is-placeholder`, which
+    marks it on the page with a red "Placeholder" tag; the checker fails until it is
+    replaced with a real one. ✔
 
 ## 6. Files and links (so the site works once it is live)
 
@@ -92,7 +94,9 @@ It only reads files. Rules it checks automatically are marked ✔.
 20. **Pictures are files, not text pasted into the page.** Keep them in the case study's
     own `images/` folder (or `thumbs/` for the card pictures), sized for the web: about
     1800px wide at most.
-21. **Every page has a `<title>`, a description, and exactly one `<h1>`.** ✔
+21. **Every page has a `<title>`, a description, exactly one `<h1>`, the site icon, and
+    share-preview tags** (the picture and text shown when the link is pasted into
+    LinkedIn or Slack). The tab title is the plain title, not the level name. ✔
 22. **Test over a local server, not by opening the file.** Then run the checker.
 
 ## Where things live
