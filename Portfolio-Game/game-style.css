@@ -237,6 +237,48 @@ canvas {
     transform: translate(2px, 2px);
 }
 
+/* --- Fun facts: one fact at a time --- */
+.fact-carousel .fact-text {
+    min-height: 8em;
+    margin-bottom: 20px;
+}
+
+.fact-carousel .fact-text.is-new {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.fact-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.fact-count {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+}
+
+.fact-btn {
+    font-size: 20px;
+    cursor: pointer;
+    background: #f0f0f0;
+    color: #333;
+    padding: 8px 16px;
+    border: 3px solid #333;
+    box-shadow: 4px 4px 0 #000;
+}
+
+.fact-btn:hover {
+    background: #333;
+    color: #fff;
+}
+
+.fact-btn:active {
+    box-shadow: 2px 2px 0 #000;
+    transform: translate(2px, 2px);
+}
+
 /* --- Carousel --- */
 #carousel-container {
     display: none;

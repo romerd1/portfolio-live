@@ -125,6 +125,8 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
                 ctx.strokeStyle = '#222';
                 ctx.lineWidth = 4;
                 ctx.strokeRect(p.x + 2, p.y + 2, p.width - 4, p.height - 4);
+                ctx.fillStyle = '#b9b9b9';
+                ctx.fillRect(p.x + 4, p.y + 4, p.width - 8, 3);
             }
         });
     }
@@ -343,6 +345,34 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
         `;
     }
 
+    // --- Fun facts: one at a time, with arrows to move between them ---
+    // To add a fact, add a line to this list.
+    const funFacts = [
+        "Donkey Kong is often credited as the first platformer, but the lesser-known game called Space Panic is the real OG (released about a year earlier in 1980). In that game you could climb ladders, but you couldn't jump. 40+ years later, Dylan Romero's portfolio finally added the ability to jump. You're welcome.",
+        "Jump through the top of the screen for an easter egg.",
+        "This isn't my first game. Before Microsoft, I designed games for Big Fish Games, including Caribbean Hideaway.",
+        "I was once the marketing director of a sandal company. Revenue grew 400% in two years, and I still ended up writing notifications for a living.",
+        "Those notifications add up: guidelines I wrote at Microsoft cover more than 100 billion impressions a month. If one has ever interrupted you, I'm sorry. Mostly."
+    ];
+    let currentFactIndex = 0;
+
+    function showFact(index) {
+        const text = modalPlaceholderText.querySelector('.fact-text');
+        const count = modalPlaceholderText.querySelector('.fact-count');
+        if (!text || !count) return;
+        currentFactIndex = (index + funFacts.length) % funFacts.length;
+        text.textContent = funFacts[currentFactIndex];
+        text.classList.remove('is-new');
+        void text.offsetWidth;   // restart the fade
+        text.classList.add('is-new');
+        count.textContent = `${currentFactIndex + 1} / ${funFacts.length}`;
+    }
+
+    modalPlaceholderText.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-fact-step]');
+        if (button) showFact(currentFactIndex + Number(button.dataset.factStep));
+    });
+
     const modalContentMap = {
         'Tutorial': {
             layout: 'block',
@@ -355,7 +385,7 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
         },
         'Fun facts': {
             layout: 'block',
-            html: (title) => `<div class="text-content"><h2>${title}</h2><p>Donkey Kong is often credited as the first platformer, but the lesser-known game called Space Panic is the real OG (released about a year earlier in 1980). In that game you could climb ladders, but you couldn't jump. 40+ years later, Dylan Romero's portfolio finally added the ability to jump. You're welcome.</p><p>This isn't my first game. Before Microsoft, I designed games for Big Fish Games, including Caribbean Hideaway.</p><p>I was once the marketing director of a sandal company. Revenue grew 400% in two years, and I still ended up writing notifications for a living.</p><p>Those notifications add up: guidelines I wrote at Microsoft cover more than 100 billion impressions a month. If one has ever interrupted you, I'm sorry. Mostly.</p><p>Jump through the top of the screen for an easter egg.</p></div>`
+            html: (title) => `<div class="text-content fact-carousel"><h2>${title}</h2><p class="fact-text" aria-live="polite"></p><div class="fact-controls"><button type="button" class="fact-btn" data-fact-step="-1" aria-label="Previous fact">&#10094;</button><span class="fact-count"></span><button type="button" class="fact-btn" data-fact-step="1" aria-label="Next fact">&#10095;</button></div></div>`
         },
         'Boring website version': {
             layout: 'block',
@@ -381,6 +411,9 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
                 modalPlaceholderText.style.display = contentData.layout;
                 if (contentData.classes) {
                     modalPlaceholderText.classList.add(...contentData.classes);
+                }
+                if (contentType === 'Fun facts') {
+                    showFact(0);
                 }
             } else {
                 modalPlaceholderText.innerHTML = `<div class="text-content"><h2>${title}</h2><p>Content coming soon for the ${title} section!</p></div>`;
@@ -641,6 +674,251 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
         }
     }
 
+    // --- Living Seattle backdrop ---
+    // The painted skyline stays as the background picture. Everything in this section is drawn
+    // on top of it and reacts to the game:
+    //   - a waterfront pier along the bottom, so the skateboard has something to roll on
+    //   - the day moves on with every coffee: golden hour, sunset, dusk, then night with stars
+    //     and lit windows, in time for the fireworks
+    //   - seagulls that take off when you get close
+    //   - a ferry crossing behind the pier, drifting clouds, the Space Needle's beacon
+    //   - a puff of dust when you land
+    const dayStages = [            // one colour wash per coffee drunk (0 to 5)
+        { r: 255, g: 255, b: 255, a: 0 },
+        { r: 255, g: 196, b: 96, a: 0.10 },
+        { r: 255, g: 140, b: 60, a: 0.20 },
+        { r: 214, g: 88, b: 110, a: 0.30 },
+        { r: 62, g: 50, b: 122, a: 0.46 },
+        { r: 14, g: 18, b: 58, a: 0.64 }
+    ];
+    const tint = { r: 255, g: 255, b: 255, a: 0 };
+    let night = 0;                 // 0 by day, 1 at full night: fades in stars and windows
+    const needleTip = { x: 390, y: 38 };
+    const pierTop = groundLevel;
+
+    function hash(i, j) {
+        return ((Math.imul(i * 7 + 3, 73856093) ^ Math.imul(j * 13 + 5, 19349663)) >>> 8) % 1000 / 1000;
+    }
+
+    const stars = [];
+    for (let i = 0; i < 46; i++) {
+        const x = Math.floor(hash(i, 1) * canvas.width);
+        const y = 6 + Math.floor(hash(i, 2) * 140);
+        if (Math.abs(x - needleTip.x) < 70 && y > 30) continue;   // keep clear of the Needle
+        stars.push({ x: x, y: y, size: hash(i, 3) > 0.75 ? 3 : 2, phase: hash(i, 4) * 6 });
+    }
+
+    // Lit windows are placed by reading the skyline picture: a window goes wherever the
+    // picture is dark enough to be a building. Swap the picture and the windows follow.
+    const cityWindows = [];
+    function findCityWindows(image) {
+        try {
+            const probe = document.createElement('canvas');
+            probe.width = canvas.width;
+            probe.height = canvas.height;
+            const p = probe.getContext('2d');
+            const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
+            const w = image.width * scale;
+            const h = image.height * scale;
+            p.drawImage(image, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+            const data = p.getImageData(0, 0, canvas.width, canvas.height).data;
+            const dark = (x, y) => {
+                const i = (y * canvas.width + x) * 4;
+                return 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2] < 165;
+            };
+            for (let j = 0, y = 160; y < 338; j++, y += 11) {
+                for (let i = 0, x = 8; x < 790; i++, x += 9) {
+                    if (Math.abs(x - needleTip.x) < 44) continue;
+                    if (dark(x, y) && dark(x + 4, y + 5) && hash(i, j) < 0.42) {
+                        cityWindows.push({ x: x, y: y, flicker: hash(j, i) });
+                    }
+                }
+            }
+        } catch (e) {
+            // Without the picture the night simply has no windows.
+        }
+    }
+    const skylineImage = new Image();
+    skylineImage.onload = () => findCityWindows(skylineImage);
+    skylineImage.src = '/Portfolio-Game/images/seattle-background-8bit.png';
+
+    const backdropClouds = [
+        { x: 120, y: 28, size: 5, speed: 0.12 },
+        { x: 560, y: 64, size: 4, speed: 0.08 },
+        { x: 820, y: 132, size: 6, speed: 0.16 }
+    ];
+    const backdropCloudColors = { W: '#fffbe6', S: '#d6e2e6' };
+
+    const ferryShape = [
+        '.........KK...........',
+        '.......WWWWWWWW.......',
+        '....WWWWWWWWWWWWWW....',
+        '..WWBWBWBWBWBWBWBWWW..',
+        'GGGGGGGGGGGGGGGGGGGGGG',
+        'WWWWWWWWWWWWWWWWWWWWWW',
+        '.WWWWWWWWWWWWWWWWWWWW.'
+    ];
+    const ferryColors = { W: '#f4f1e4', G: '#2f7d5b', B: '#5f8fb0', K: '#3b4a5a' };
+    const ferry = { x: -120, speed: 0.35, block: 4 };
+
+    const gullUp = ['W.....W', '.W...W.', '..WWW..', '...W...'];
+    const gullDown = ['.......', '..WWW..', '.W.W.W.', 'W.....W'];
+    const gullStanding = ['..WW.', '.WWWO', 'WWWW.', '.WWW.', '..K..'];
+    const gulls = [
+        { x: 140, y: 110, vx: 0.9, vy: 0, home: 110, perched: false, fleeing: false, wait: 0, phase: 0 },
+        { x: 620, y: 200, vx: -0.7, vy: 0, home: 200, perched: false, fleeing: false, wait: 0, phase: 2 },
+        { x: 520, y: pierTop - 15, vx: 0, vy: 0, home: 0, perched: true, fleeing: false, wait: 0, phase: 0 },
+        { x: 705, y: pierTop - 15, vx: 0, vy: 0, home: 0, perched: true, fleeing: false, wait: 0, phase: 0 }
+    ];
+    const dust = [];
+
+    function spawnDust() {
+        for (let i = 0; i < 7; i++) {
+            dust.push({
+                x: player.x + player.width / 2 + (Math.random() - 0.5) * 40,
+                y: player.y + player.height - 4,
+                vx: (Math.random() - 0.5) * 4,
+                vy: -Math.random() * 1.6,
+                life: 14 + Math.random() * 8
+            });
+        }
+    }
+
+    function updateBackdrop() {
+        // Ease the colour wash and the night towards the current coffee count.
+        const stage = dayStages[Math.min(coffeePowerLevel, dayStages.length - 1)];
+        ['r', 'g', 'b', 'a'].forEach(k => { tint[k] += (stage[k] - tint[k]) * 0.03; });
+        const nightTarget = Math.max(0, Math.min(1, (coffeePowerLevel - 2) / 3));
+        night += (nightTarget - night) * 0.03;
+
+        backdropClouds.forEach(cloud => {
+            cloud.x -= cloud.speed;
+            if (cloud.x < -90) cloud.x = canvas.width + 30;
+        });
+
+        ferry.x += ferry.speed;
+        if (ferry.x > canvas.width + 140 || ferry.x < -140) ferry.speed = -ferry.speed;
+
+        const px = player.x + player.width / 2;
+        const py = player.y + player.height / 2;
+        gulls.forEach(gull => {
+            if (gull.wait > 0) {                      // off screen, waiting to come back
+                gull.wait--;
+                if (gull.wait === 0) {
+                    gull.fleeing = false;
+                    if (gull.home === 0) {            // a pier gull lands somewhere new
+                        gull.perched = true;
+                        gull.x = 120 + Math.random() * (canvas.width - 240);
+                        gull.y = pierTop - 15;
+                        gull.vx = 0;
+                        gull.vy = 0;
+                        if (Math.abs(gull.x - px) < 160) gull.wait = 60;   // not right beside the player
+                    } else {
+                        const fromLeft = Math.random() < 0.5;
+                        gull.x = fromLeft ? -30 : canvas.width + 30;
+                        gull.y = gull.home;
+                        gull.vx = (fromLeft ? 1 : -1) * (0.6 + Math.random() * 0.5);
+                        gull.vy = 0;
+                    }
+                }
+                return;
+            }
+            const near = Math.hypot(gull.x - px, gull.y - py) < (gull.perched ? 95 : 85);
+            if (near && !gull.fleeing) {              // startled: up and away from the player
+                gull.fleeing = true;
+                gull.perched = false;
+                gull.vx = (gull.x < px ? -1 : 1) * 3.4;
+                gull.vy = -2.6;
+            }
+            if (gull.perched) return;
+            gull.phase += gull.fleeing ? 0.5 : 0.16;
+            gull.x += gull.vx;
+            gull.y += gull.fleeing ? gull.vy : Math.sin(gull.phase) * 0.35;
+            const gone = gull.x < -40 || gull.x > canvas.width + 40 || gull.y < -30;
+            if (gone) gull.wait = gull.fleeing ? 240 : 1;
+        });
+
+        for (let i = dust.length - 1; i >= 0; i--) {
+            const d = dust[i];
+            d.x += d.vx;
+            d.y += d.vy;
+            d.vx *= 0.9;
+            d.life--;
+            if (d.life <= 0) dust.splice(i, 1);
+        }
+    }
+
+    function drawPier() {
+        const w = canvas.width;
+        ctx.fillStyle = '#86b2c6';                    // water under the pier
+        ctx.fillRect(0, pierTop + 20, w, canvas.height - pierTop - 20);
+        ctx.fillStyle = '#b9d6e2';
+        for (let x = ((performance.now() / 120) % 48) - 48; x < w; x += 48) {
+            ctx.fillRect(Math.round(x), pierTop + 25, 14, 2);
+        }
+        ctx.fillStyle = '#4a2f15';                    // pilings
+        for (let x = 20; x < w; x += 64) ctx.fillRect(x, pierTop + 18, 8, canvas.height - pierTop - 18);
+        ctx.fillStyle = '#b0793f';                    // deck
+        ctx.fillRect(0, pierTop, w, 14);
+        ctx.fillStyle = '#d7a25e';
+        ctx.fillRect(0, pierTop, w, 3);
+        ctx.fillStyle = '#7a4f24';
+        for (let x = 30; x < w; x += 32) ctx.fillRect(x, pierTop + 3, 2, 11);
+        ctx.fillStyle = '#5a3a1a';                    // beam under the deck
+        ctx.fillRect(0, pierTop + 14, w, 5);
+    }
+
+    // Behind the platforms: pier, ferry and clouds first, then the colour of the hour over
+    // everything painted so far, then the lights and birds that sit on top of it.
+    function drawBackdrop() {
+        const now = performance.now();
+        backdropClouds.forEach(cloud => drawBlocks(cloudShape, backdropCloudColors, cloud.x, cloud.y, cloud.size));
+        drawBlocks(ferryShape, ferryColors, ferry.x, pierTop - ferryShape.length * ferry.block + 4, ferry.block);
+        drawPier();
+
+        if (tint.a > 0.005) {
+            ctx.fillStyle = `rgba(${Math.round(tint.r)}, ${Math.round(tint.g)}, ${Math.round(tint.b)}, ${tint.a.toFixed(3)})`;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        if (night > 0.02) {
+            stars.forEach(star => {
+                ctx.globalAlpha = night * (0.55 + 0.45 * Math.sin(now / 400 + star.phase));
+                ctx.fillStyle = '#fff8e4';
+                ctx.fillRect(star.x, star.y, star.size, star.size);
+            });
+            ctx.fillStyle = '#ffd479';
+            cityWindows.forEach(win => {
+                ctx.globalAlpha = night * (Math.sin(now / 900 + win.flicker * 40) > -0.92 ? 1 : 0.35);
+                ctx.fillRect(win.x, win.y, 4, 5);
+            });
+            ctx.globalAlpha = night;                  // the Needle's saucer lights up
+            for (let x = needleTip.x - 50; x <= needleTip.x + 50; x += 9) ctx.fillRect(x, 111, 4, 3);
+            ctx.globalAlpha = 1;
+        }
+
+        // The beacon on top of the Space Needle
+        if (Math.floor(now / 700) % 2 === 0) {
+            ctx.fillStyle = '#ff3b30';
+            ctx.fillRect(needleTip.x - 3, needleTip.y - 3, 6, 6);
+            ctx.fillStyle = 'rgba(255, 59, 48, 0.35)';
+            ctx.fillRect(needleTip.x - 7, needleTip.y - 1, 14, 2);
+            ctx.fillRect(needleTip.x - 1, needleTip.y - 7, 2, 14);
+        }
+
+        const gullColors = { W: night > 0.5 ? '#dfe8f2' : '#33414f', O: '#e8912d', K: '#33414f' };
+        gulls.forEach(gull => {
+            if (gull.wait > 0) return;
+            const shape = gull.perched ? gullStanding : (Math.sin(gull.phase * 2) > 0 ? gullUp : gullDown);
+            drawBlocks(shape, gullColors, gull.x - 10, gull.y, 3);
+        });
+    }
+
+    function drawDust() {
+        ctx.fillStyle = night > 0.5 ? '#c9d3e6' : '#fff4d6';
+        dust.forEach(d => ctx.fillRect(Math.round(d.x), Math.round(d.y), 4, 4));
+    }
+
     // --- UI Interactions ---
     function updatePowerBarDisplay() {
         if (!powerBarLabel || !powerBarFill) return;
@@ -681,10 +959,12 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
             jumpPlatformIndex = groundPlatformIndex;
         }
 
+        const wasGrounded = player.isGrounded;
         player.x += player.vx;
         player.vy += gravity;
         player.y += player.vy;
         player.isGrounded = false;
+        const fallSpeed = player.vy;
 
         // Through the top of the screen from one of the two highest platforms: show the sky.
         if (player.vy < 0 && player.y + player.height < 0 && skyPlatformIndexes.includes(jumpPlatformIndex)) {
@@ -747,6 +1027,8 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
             cup.isPlayerNearby = (distance < interactionThreshold);
         });
 
+        if (player.isGrounded && !wasGrounded && fallSpeed > 5) spawnDust();
+        updateBackdrop();
         updateFireworks();
     }
 
@@ -757,9 +1039,11 @@ if (!canvas || !ctx || !fireworksCanvas || !fwCtx || !gameContainer || !startOve
             player.draw();
             return;
         }
+        drawBackdrop();
         drawPlatforms();
         drawCoffeeCups();
         player.draw();
+        drawDust();
     }
 
     let animationFrameId = null;

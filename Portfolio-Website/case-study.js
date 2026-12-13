@@ -8,16 +8,77 @@
     var year = document.getElementById('current-year');
     if (year) year.textContent = new Date().getFullYear();
 
-    // 4. Portrait switch: the small button on the homepage portrait swaps the photo for the
-    //    8-bit drawing and back. The button stays hidden when this script does not run.
+    // 4. Portrait switch: the HD | 8-bit buttons under the homepage portrait swap the photo and
+    //    the 8-bit drawing. The picture you leave is painted onto a canvas laid over the frame,
+    //    then wiped away block by block so the new one shows through (a pixel dissolve).
+    //    The buttons stay hidden when this script does not run.
+    var BLOCKS = 16;         // the dissolve grid is BLOCKS x BLOCKS
+    var DISSOLVE_MS = 550;
+
     document.querySelectorAll('.cs-portrait').forEach(function (portrait) {
-        var button = portrait.querySelector('.cs-portrait-switch');
-        if (!button) return;
-        button.hidden = false;
-        button.addEventListener('click', function () {
-            var pixel = portrait.classList.toggle('is-8bit');
-            button.setAttribute('aria-pressed', pixel ? 'true' : 'false');
-            button.textContent = pixel ? 'Real me' : '8-bit me';
+        var frame = portrait.querySelector('.cs-portrait-frame');
+        var modes = portrait.querySelector('.cs-portrait-modes');
+        var photo = portrait.querySelector('.cs-portrait-photo');
+        var pixel = portrait.querySelector('.cs-portrait-pixel');
+        if (!frame || !modes || !photo || !pixel) return;
+        var buttons = modes.querySelectorAll('.cs-portrait-mode');
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var canvas = null;
+        var timer = null;
+        modes.hidden = false;
+
+        function stopDissolve() {
+            if (timer) cancelAnimationFrame(timer);
+            timer = null;
+            if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function dissolveFrom(image) {
+            if (!canvas) {
+                canvas = document.createElement('canvas');
+                canvas.className = 'cs-portrait-dissolve';
+                canvas.width = canvas.height = 640;
+                canvas.setAttribute('aria-hidden', 'true');
+                frame.appendChild(canvas);
+            }
+            var ctx = canvas.getContext('2d');
+            var size = canvas.width / BLOCKS;
+            var order = [];
+            for (var i = 0; i < BLOCKS * BLOCKS; i++) order.push(i);
+            for (var k = order.length - 1; k > 0; k--) {
+                var swap = Math.floor(Math.random() * (k + 1));
+                var held = order[k]; order[k] = order[swap]; order[swap] = held;
+            }
+            ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+            var start = performance.now();
+            var cleared = 0;
+            function step(now) {
+                var target = Math.min(order.length, Math.floor((now - start) / DISSOLVE_MS * order.length));
+                for (; cleared < target; cleared++) {
+                    ctx.clearRect((order[cleared] % BLOCKS) * size, Math.floor(order[cleared] / BLOCKS) * size, size, size);
+                }
+                timer = cleared < order.length ? requestAnimationFrame(step) : null;
+            }
+            timer = requestAnimationFrame(step);
+        }
+
+        function show(mode) {
+            var toPixel = mode === '8bit';
+            if (toPixel === portrait.classList.contains('is-8bit')) return;
+            var leaving = toPixel ? photo : pixel;
+            var arriving = toPixel ? pixel : photo;
+            stopDissolve();
+            if (!still && leaving.complete && leaving.naturalWidth && arriving.complete && arriving.naturalWidth) {
+                dissolveFrom(leaving);
+            }
+            portrait.classList.toggle('is-8bit', toPixel);
+            buttons.forEach(function (button) {
+                button.setAttribute('aria-pressed', button.getAttribute('data-mode') === mode ? 'true' : 'false');
+            });
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () { show(button.getAttribute('data-mode')); });
         });
     });
 
